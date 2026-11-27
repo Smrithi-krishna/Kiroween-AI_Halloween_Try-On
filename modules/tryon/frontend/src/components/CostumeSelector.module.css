@@ -1,0 +1,234 @@
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-transform: uppercase;
+}
+
+.icon {
+  font-size: 1.2rem;
+  filter: drop-shadow(0 0 8px rgba(240, 120, 32, 0.6));
+}
+
+/* ─── Grid ───────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ─── Card ───────────────────────────────────── */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: rgba(28, 24, 40, 0.75);
+  border: var(--border-subtle);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-spring),
+    background var(--transition-base);
+  text-align: center;
+  min-width: 0;
+}
+
+.card:hover {
+  border-color: rgba(155, 100, 200, 0.5);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+  background: rgba(38, 31, 56, 0.85);
+}
+
+.card:active {
+  transform: translateY(-1px);
+}
+
+.card.selected {
+  border-color: var(--color-flame);
+  background: rgba(38, 20, 10, 0.5);
+  box-shadow:
+    0 0 0 1px var(--color-flame),
+    0 8px 32px rgba(232, 96, 10, 0.3);
+}
+
+/* ─── Card glow ───────────────────────────────── */
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--card-accent, transparent) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.card:hover .cardGlow {
+  opacity: 0.35;
+}
+
+.card.selected .cardGlow {
+  opacity: 0.5;
+}
+
+/* ─── Horror character portraits ─────────────── */
+
+.costumeImage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius-md);
+  display: block;
+  border: 1px solid rgba(155, 100, 200, 0.2);
+  transition:
+    transform var(--transition-spring),
+    filter var(--transition-base),
+    border-color var(--transition-base);
+  filter: brightness(0.88);
+  background: rgba(15, 12, 22, 0.9);
+}
+
+.card:hover .costumeImage {
+  transform: scale(1.04);
+  filter: brightness(1.08);
+}
+
+.card.selected .costumeImage {
+  border-color: var(--color-flame);
+  filter: brightness(1.05);
+}
+
+/* ─── Character name ─────────────────────────── */
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-cream);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.desc {
+  font-size: 0.7rem;
+  color: var(--color-ash);
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* ─── Tags ───────────────────────────────────── */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  justify-content: center;
+  margin-top: var(--space-1);
+}
+
+.tag {
+  font-size: 0.6rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-purple-soft);
+  background: rgba(123, 63, 168, 0.12);
+  border: 1px solid rgba(123, 63, 168, 0.25);
+  border-radius: var(--radius-full);
+  padding: 2px 7px;
+}
+
+.card.selected .tag {
+  color: var(--color-flame);
+  background: rgba(232, 96, 10, 0.1);
+  border-color: rgba(232, 96, 10, 0.3);
+}
+
+/* ─── Checkmark ──────────────────────────────── */
+
+.checkmark {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 22px;
+  height: 22px;
+  background: var(--color-pumpkin);
+  color: var(--color-cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(232, 96, 10, 0.6);
+  animation: fadeIn 0.2s ease;
+}
+
+/* ─── Selected note ──────────────────────────── */
+
+.selectedNote {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  color: var(--color-flame);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  animation: fadeUp 0.3s ease;
+}
+
+/* ─── Responsive ─────────────────────────────── */
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .costumeImage {
+    height: 140px;
+  }
+
+  .name {
+    font-size: 0.72rem;
+  }
+
+  .desc {
+    font-size: 0.65rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  }
+}

@@ -1,0 +1,182 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-transform: uppercase;
+}
+
+.icon {
+  font-size: 1.2rem;
+  filter: drop-shadow(0 0 8px rgba(240, 120, 32, 0.6));
+}
+
+/* ─── Dropzone ───────────────────────────────── */
+.dropzone {
+  position: relative;
+  border: 2px dashed rgba(155, 100, 200, 0.4);
+  border-radius: var(--radius-lg);
+  background: rgba(28, 24, 40, 0.6);
+  backdrop-filter: blur(8px);
+  padding: var(--space-10) var(--space-6);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-base),
+    background var(--transition-base),
+    box-shadow var(--transition-base);
+  text-align: center;
+  overflow: hidden;
+}
+
+.dropzone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(61,32,96,0.08) 0%, rgba(232,96,10,0.04) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: rgba(240, 120, 32, 0.6);
+  box-shadow: 0 0 24px rgba(240, 120, 32, 0.15);
+}
+.dropzone:hover::before { opacity: 1; }
+
+.dragging {
+  border-color: var(--color-flame) !important;
+  background: rgba(240, 120, 32, 0.08) !important;
+  box-shadow: 0 0 32px rgba(240, 120, 32, 0.25) !important;
+}
+.dragging::before { opacity: 1 !important; }
+
+.dropzoneInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.uploadIcon {
+  font-size: 2.5rem;
+  color: var(--color-purple-soft);
+  margin-bottom: var(--space-2);
+  transition: transform var(--transition-spring);
+  display: block;
+  line-height: 1;
+}
+.dropzone:hover .uploadIcon,
+.dragging .uploadIcon { transform: translateY(-6px); }
+
+.dropLabel {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.dropHint {
+  font-size: 0.85rem;
+  color: var(--color-ash);
+}
+
+.dropMeta {
+  font-size: 0.75rem;
+  color: var(--color-ash);
+  opacity: 0.7;
+  letter-spacing: 0.06em;
+  margin-top: var(--space-2);
+}
+
+/* ─── Preview ────────────────────────────────── */
+.previewWrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--border-mid);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  background: var(--color-crypt);
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+.previewWrapper:hover .previewImage { transform: scale(1.02); }
+
+.previewOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,15,0.75) 0%, transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-5);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+.previewWrapper:hover .previewOverlay { opacity: 1; }
+
+.clearBtn {
+  background: rgba(10, 10, 15, 0.85);
+  border: var(--border-accent);
+  color: var(--color-flame);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+.clearBtn:hover {
+  background: var(--color-pumpkin);
+  color: var(--color-cream);
+  box-shadow: 0 0 16px rgba(232, 96, 10, 0.5);
+}
+
+.previewBadge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.5);
+  color: #81c784;
+  font-size: 0.72rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.08em;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Error ──────────────────────────────────── */
+.errorMsg {
+  color: #ef5350;
+  font-size: 0.85rem;
+  background: rgba(229, 57, 53, 0.1);
+  border: 1px solid rgba(229, 57, 53, 0.3);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}

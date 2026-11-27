@@ -1,0 +1,114 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+/* ─── Main layout ────────────────────────────── */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ─── Cards ──────────────────────────────────── */
+.card {
+  background: rgba(18, 16, 26, 0.72);
+  border: var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.card:hover {
+  border-color: rgba(155, 100, 200, 0.28);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+}
+
+.cardResult {
+  background: rgba(14, 12, 22, 0.78);
+}
+
+/* ─── Tab bar ────────────────────────────────── */
+.tabBar {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  background: rgba(10, 10, 15, 0.5);
+  border: var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: var(--space-1);
+  width: fit-content;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.tab:hover {
+  color: var(--color-cream);
+}
+
+.tabActive {
+  background: linear-gradient(135deg, var(--color-purple-mid), var(--color-purple-glow));
+  color: var(--color-cream) !important;
+  box-shadow: 0 2px 12px rgba(90, 45, 130, 0.45);
+}
+
+/* ─── Footer ─────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: var(--space-6) var(--space-4) var(--space-10);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-ash);
+  opacity: 0.65;
+  border-top: var(--border-subtle);
+}
+
+/* ─── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .main {
+    padding: var(--space-6) var(--space-4) var(--space-10);
+    gap: var(--space-6);
+  }
+  .card {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+  .tabBar { width: 100%; }
+  .tab { flex: 1; justify-content: center; }
+}
