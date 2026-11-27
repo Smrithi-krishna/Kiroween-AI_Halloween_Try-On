@@ -1,0 +1,66 @@
+{
+  "_comment": "Maps plain-language owned-item descriptions (lowercase keywords) to the costume component types they can substitute. A single owned item may cover more than one type. Keys are matched as substrings of the user's item description after lowercasing.",
+
+  "mappings": [
+    {
+      "keywords": ["black dress", "dark dress", "gothic dress", "formal dress", "long dress"],
+      "covers_types": ["top"],
+      "note": "A dark formal dress substitutes any 'top' component"
+    },
+    {
+      "keywords": ["cloak", "cape", "robe", "mantle", "overcoat", "trench"],
+      "covers_types": ["cape"],
+      "note": "Any flowing outer layer substitutes a 'cape' component"
+    },
+    {
+      "keywords": ["fangs", "vampire teeth", "fake teeth", "dracula teeth"],
+      "covers_types": ["accessory"],
+      "note": "Fangs cover a generic accessory slot"
+    },
+    {
+      "keywords": ["witch hat", "pointed hat", "wizard hat", "halloween hat"],
+      "covers_types": ["hat"],
+      "note": "Any pointed hat covers a 'hat' component"
+    },
+    {
+      "keywords": ["mask", "face mask", "skull mask", "half mask", "full mask"],
+      "covers_types": ["mask"],
+      "note": "Any mask covers a 'mask' component"
+    },
+    {
+      "keywords": ["crown", "headband", "tiara", "headpiece", "circlet"],
+      "covers_types": ["hat"],
+      "note": "Head accessories cover the 'hat' slot"
+    },
+    {
+      "keywords": ["wings", "fairy wings", "angel wings", "dark wings"],
+      "covers_types": ["cape"],
+      "note": "Wings substitute a cape/wing component"
+    },
+    {
+      "keywords": ["wand", "staff", "broom", "sceptre", "sword", "scythe", "prop"],
+      "covers_types": ["accessory"],
+      "note": "Any hand-held prop covers an 'accessory' component"
+    },
+    {
+      "keywords": ["medallion", "brooch", "amulet", "necklace", "jewellery", "jewelry", "chain"],
+      "covers_types": ["accessory"],
+      "note": "Jewellery items cover an 'accessory' slot"
+    },
+    {
+      "keywords": ["bodysuit", "jumpsuit", "catsuit", "leotard", "one-piece"],
+      "covers_types": ["top"],
+      "note": "Any full-body suit substitutes a 'top'"
+    },
+    {
+      "keywords": ["shirt", "blouse", "top", "tunic", "corset", "bodice"],
+      "covers_types": ["top"],
+      "note": "Any upper-body garment covers a 'top' component"
+    },
+    {
+      "keywords": ["lantern", "lamp", "torch", "candle"],
+      "covers_types": ["accessory"],
+      "note": "Light props cover an 'accessory' slot"
+    }
+  ]
+}
