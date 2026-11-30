@@ -8,14 +8,19 @@ import styles from './TryOnPage.module.css'
 
 export default function TryOnPage() {
   const [sourceImageUrl, setSourceImageUrl] = useState(null)
+  const [sourceFile, setSourceFile] = useState(null)
   const [activeInputTab, setActiveInputTab] = useState('upload') // 'upload' | 'webcam'
   const [selectedCostume, setSelectedCostume] = useState(null)
 
   const handleImageSelected = useCallback((file, url) => {
+    setSourceFile(file)
     setSourceImageUrl(url)
   }, [])
 
   const handleCapture = useCallback((blob, url) => {
+    // Convert the blob to a File so the transform endpoint can receive it
+    const file = blob instanceof File ? blob : new File([blob], 'capture.jpg', { type: 'image/jpeg' })
+    setSourceFile(file)
     setSourceImageUrl(url)
   }, [])
 
@@ -97,6 +102,7 @@ export default function TryOnPage() {
         >
           <TryOnResult
             sourceImage={sourceImageUrl}
+            sourceFile={sourceFile}
             costumeId={selectedCostume}
           />
         </section>

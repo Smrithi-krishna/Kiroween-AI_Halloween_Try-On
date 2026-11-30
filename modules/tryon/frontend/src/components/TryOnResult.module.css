@@ -296,6 +296,72 @@
   padding: var(--space-1) var(--space-3);
 }
 
+/* ─── Loading state ──────────────────────────── */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-10) var(--space-6);
+  aspect-ratio: 4 / 3;
+  text-align: center;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(123, 63, 168, 0.25);
+  border-top-color: var(--color-purple-glow);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
+.loadingTitle {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-cream);
+  letter-spacing: 0.06em;
+}
+
+.loadingNote {
+  font-size: 0.8rem;
+  color: var(--color-ash);
+  line-height: 1.6;
+}
+
+/* ─── Error state ────────────────────────────── */
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-5);
+  aspect-ratio: 4 / 3;
+  text-align: center;
+  background: rgba(229, 57, 53, 0.06);
+}
+
+.errorIcon {
+  font-size: 2.5rem;
+}
+
+.errorTitle {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-error);
+  letter-spacing: 0.04em;
+}
+
+.errorMessage {
+  font-size: 0.82rem;
+  color: var(--color-ash);
+  line-height: 1.6;
+  max-width: 300px;
+}
+
 /* ─── CTA ────────────────────────────────────── */
 .ctaRow {
   display: flex;
@@ -305,7 +371,6 @@
 }
 
 .transformBtn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
@@ -320,22 +385,55 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: none;
-  cursor: not-allowed;
-  opacity: 0.6;
+  cursor: pointer;
   box-shadow: 0 6px 28px rgba(90, 45, 130, 0.5);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
-.transformBadge {
-  position: absolute;
-  top: -10px;
-  right: -6px;
-  background: var(--color-pumpkin);
-  color: var(--color-cream);
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
-  padding: 2px 8px;
+.transformBtn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.transformBtnDisabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.loadingDots {
+  animation: flicker 1.2s step-end infinite;
+  letter-spacing: 0.2em;
+}
+
+.successActions {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-full);
-  box-shadow: 0 0 10px rgba(232, 96, 10, 0.5);
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #81c784;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.downloadBtn:hover {
+  background: rgba(76, 175, 80, 0.25);
+  transform: translateY(-1px);
 }
 
 .ctaNote {
@@ -343,6 +441,7 @@
   color: var(--color-ash);
   letter-spacing: 0.04em;
   opacity: 0.75;
+  text-align: center;
 }
 
 /* ─── Responsive ─────────────────────────────── */
