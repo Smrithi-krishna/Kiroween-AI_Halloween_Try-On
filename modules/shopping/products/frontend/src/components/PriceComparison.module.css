@@ -1,0 +1,103 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: rgba(14, 12, 22, 0.7);
+  border: var(--border-subtle);
+  min-width: 0;
+}
+
+.heading,
+.subheading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.heading { font-size: 0.85rem; }
+.subheading { font-size: 0.72rem; color: var(--color-ash); margin-top: var(--space-2); }
+
+.empty { font-size: 0.85rem; color: var(--color-ash); }
+
+.productRow { display: flex; gap: var(--space-3); align-items: center; }
+.productTitle { font-family: var(--font-heading); font-size: 0.85rem; font-weight: 600; }
+.productMeta { font-size: 0.75rem; color: var(--color-ash); }
+.productMeta strong { color: var(--color-gold); }
+
+/* ─── Table ──────────────────────────────────── */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-2);
+  border-bottom: 1px solid rgba(155, 100, 200, 0.12);
+  text-align: left;
+  font-weight: 400;
+}
+
+.table thead th {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+.table tbody th { color: var(--color-bone); }
+
+.num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.diff { color: var(--color-ash); }
+
+.lowest td,
+.lowest th { background: rgba(245, 200, 66, 0.06); }
+.lowest td:nth-child(2) { color: var(--color-gold); font-weight: 600; }
+
+.lowestTag {
+  margin-left: var(--space-2);
+  font-size: 0.6rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  border: 1px solid rgba(245, 200, 66, 0.4);
+  border-radius: var(--radius-full);
+  padding: 0 6px;
+}
+
+.linkCell { text-align: right !important; white-space: nowrap; }
+
+.footnote { font-size: 0.7rem; color: var(--color-ash); opacity: 0.85; }
+
+/* ─── Merchant summary ───────────────────────── */
+.merchantList { list-style: none; display: flex; flex-direction: column; gap: var(--space-1); }
+
+.merchantItem {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: 0.78rem;
+  padding: var(--space-1) 0;
+}
+
+.merchantName { color: var(--color-bone); font-weight: 500; }
+.merchantProduct {
+  color: var(--color-ash);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.merchantPrice { font-variant-numeric: tabular-nums; color: var(--color-cream); }
+
+@media (max-width: 480px) {
+  .merchantItem { grid-template-columns: 1fr auto; }
+  .merchantProduct { display: none; }
+}

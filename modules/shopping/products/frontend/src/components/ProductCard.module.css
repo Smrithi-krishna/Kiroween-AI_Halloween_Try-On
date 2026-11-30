@@ -1,0 +1,192 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(28, 24, 40, 0.75);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-spring);
+}
+
+.card:hover {
+  border-color: rgba(155, 100, 200, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.selected {
+  border-color: var(--color-flame);
+  box-shadow: 0 0 0 1px var(--color-flame), 0 10px 32px rgba(232, 96, 10, 0.22);
+}
+
+/* ─── Badges ─────────────────────────────────── */
+.badges {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bestMatch,
+.sampleBadge {
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+.bestMatch {
+  color: var(--color-void);
+  background: linear-gradient(135deg, var(--color-flame), var(--color-gold));
+}
+
+.sampleBadge {
+  margin-left: auto;
+  color: var(--color-purple-mist);
+  background: rgba(10, 10, 15, 0.7);
+  border: 1px solid rgba(157, 107, 196, 0.45);
+}
+
+/* ─── Image / illustration ───────────────────── */
+.imageWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(123, 63, 168, 0.28), transparent 70%),
+    var(--color-crypt);
+  border-bottom: var(--border-subtle);
+}
+
+.md { aspect-ratio: 4 / 3; }
+.sm {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: var(--border-subtle);
+}
+
+.photo { width: 100%; height: 100%; object-fit: cover; }
+
+.icon {
+  width: 46%;
+  height: 46%;
+  fill: rgba(240, 120, 32, 0.12);
+  stroke: var(--color-flame);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(240, 120, 32, 0.35));
+}
+
+.sm .icon { width: 64%; height: 64%; }
+
+.illustrationTag {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ash);
+}
+
+/* ─── Body ───────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  flex: 1;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-cream);
+  line-height: 1.35;
+}
+
+.priceRow { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.priceRange { font-size: 0.75rem; color: var(--color-ash); }
+
+.priceNote { font-size: 0.75rem; color: var(--color-ash); }
+.priceNote strong { color: var(--color-bone); font-weight: 600; }
+
+/* ─── Match meter ────────────────────────────── */
+.match { display: flex; align-items: center; gap: var(--space-2); }
+
+.matchBar {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: rgba(155, 100, 200, 0.18);
+  overflow: hidden;
+}
+
+.matchFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-purple-glow), var(--color-flame));
+}
+
+.matchLabel { font-size: 0.7rem; color: var(--color-purple-mist); white-space: nowrap; }
+
+/* ─── Actions ────────────────────────────────── */
+.actions {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.compareBtn {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-purple-mid), var(--color-purple-glow));
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: box-shadow var(--transition-base), transform var(--transition-spring);
+}
+
+.compareBtn:hover { box-shadow: 0 4px 16px rgba(90, 45, 130, 0.55); transform: translateY(-1px); }
+.compareBtn[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--color-pumpkin), var(--color-ember));
+}
+
+.shopLink {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: var(--space-1) 0;
+}
