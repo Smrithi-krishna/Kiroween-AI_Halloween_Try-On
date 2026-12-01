@@ -1,0 +1,222 @@
+{
+  "costumes": [
+    {
+      "id": "vampire",
+      "name": "Vampire Lord",
+      "aesthetic": "gothic",
+      "components": [
+        {
+          "id": "vampire_cape",
+          "name": "Vampire Cape",
+          "type": "cape",
+          "search_keywords": ["vampire cape", "dracula cape", "black satin cape", "gothic cape"]
+        },
+        {
+          "id": "vampire_top",
+          "name": "Vampire Dress Shirt",
+          "type": "top",
+          "search_keywords": ["vampire shirt", "dracula costume top", "gothic ruffled shirt", "victorian vampire top"]
+        },
+        {
+          "id": "vampire_accessory",
+          "name": "Vampire Fangs & Medallion",
+          "type": "accessory",
+          "search_keywords": ["vampire fangs", "dracula medallion", "gothic brooch", "vampire accessory kit"]
+        }
+      ]
+    },
+    {
+      "id": "witch",
+      "name": "Shadow Witch",
+      "aesthetic": "gothic",
+      "components": [
+        {
+          "id": "witch_hat",
+          "name": "Witch Hat",
+          "type": "hat",
+          "search_keywords": ["witch hat", "halloween witch hat", "pointed black hat", "gothic witch hat"]
+        },
+        {
+          "id": "witch_cape",
+          "name": "Witch Cloak",
+          "type": "cape",
+          "search_keywords": ["witch cloak", "black witch cape", "halloween witch robe", "gothic cloak"]
+        },
+        {
+          "id": "witch_accessory",
+          "name": "Witch Broom & Amulet",
+          "type": "accessory",
+          "search_keywords": ["witch broom prop", "witch amulet", "halloween witch accessory", "spell book prop"]
+        }
+      ]
+    },
+    {
+      "id": "ghost",
+      "name": "Ethereal Ghost",
+      "aesthetic": "horror",
+      "components": [
+        {
+          "id": "ghost_mask",
+          "name": "Ghost Face Veil",
+          "type": "mask",
+          "search_keywords": ["ghost veil", "ghost face mask", "white sheer mask", "halloween ghost mask"]
+        },
+        {
+          "id": "ghost_top",
+          "name": "Ghostly Shroud",
+          "type": "top",
+          "search_keywords": ["ghost costume shroud", "white tattered robe", "ghost outfit", "ethereal white costume top"]
+        },
+        {
+          "id": "ghost_accessory",
+          "name": "Ghostly Chain",
+          "type": "accessory",
+          "search_keywords": ["ghost chain prop", "haunted chain accessory", "ghost costume accessory", "spirit chain"]
+        }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Bone Reaper",
+      "aesthetic": "horror",
+      "components": [
+        {
+          "id": "skeleton_mask",
+          "name": "Skull Mask",
+          "type": "mask",
+          "search_keywords": ["skull mask", "skeleton face mask", "bone mask halloween", "day of the dead mask"]
+        },
+        {
+          "id": "skeleton_top",
+          "name": "Skeleton Bodysuit",
+          "type": "top",
+          "search_keywords": ["skeleton bodysuit", "skull print top", "bone costume shirt", "halloween skeleton costume"]
+        },
+        {
+          "id": "skeleton_accessory",
+          "name": "Scythe Prop",
+          "type": "accessory",
+          "search_keywords": ["reaper scythe prop", "skeleton scythe", "halloween scythe", "grim reaper weapon prop"]
+        }
+      ]
+    },
+    {
+      "id": "pumpkin_knight",
+      "name": "Pumpkin Knight",
+      "aesthetic": "fantasy",
+      "components": [
+        {
+          "id": "pumpkin_knight_hat",
+          "name": "Pumpkin Helm",
+          "type": "hat",
+          "search_keywords": ["pumpkin helmet", "jack o lantern helm", "halloween knight hat", "carved pumpkin headpiece"]
+        },
+        {
+          "id": "pumpkin_knight_top",
+          "name": "Knight Armour Tabard",
+          "type": "top",
+          "search_keywords": ["knight costume top", "halloween armour shirt", "pumpkin knight costume", "fantasy armour tabard"]
+        },
+        {
+          "id": "pumpkin_knight_cape",
+          "name": "Autumn Battle Cape",
+          "type": "cape",
+          "search_keywords": ["orange knight cape", "autumn fantasy cape", "pumpkin knight cloak", "halloween fantasy cape"]
+        },
+        {
+          "id": "pumpkin_knight_accessory",
+          "name": "Enchanted Sword Prop",
+          "type": "accessory",
+          "search_keywords": ["fantasy sword prop", "halloween knight sword", "pumpkin knight weapon", "foam sword prop"]
+        }
+      ]
+    },
+    {
+      "id": "dark_fairy",
+      "name": "Dark Fairy",
+      "aesthetic": "gothic",
+      "components": [
+        {
+          "id": "dark_fairy_hat",
+          "name": "Thorn Crown",
+          "type": "hat",
+          "search_keywords": ["dark fairy crown", "thorn headpiece", "gothic fairy headband", "black flower crown"]
+        },
+        {
+          "id": "dark_fairy_top",
+          "name": "Torn Fairy Bodice",
+          "type": "top",
+          "search_keywords": ["dark fairy costume top", "gothic fairy bodice", "torn fairy dress top", "black fairy corset"]
+        },
+        {
+          "id": "dark_fairy_cape",
+          "name": "Iridescent Dark Wings",
+          "type": "cape",
+          "search_keywords": ["dark fairy wings", "black iridescent wings", "gothic fairy wings", "halloween fairy wings"]
+        },
+        {
+          "id": "dark_fairy_accessory",
+          "name": "Enchanted Lantern",
+          "type": "accessory",
+          "search_keywords": ["fairy lantern prop", "dark fairy accessory", "gothic lantern prop", "halloween lantern"]
+        }
+      ]
+    },
+    {
+      "id": "candy_witch",
+      "name": "Candy Witch",
+      "aesthetic": "cute",
+      "components": [
+        {
+          "id": "candy_witch_hat",
+          "name": "Pastel Witch Hat",
+          "type": "hat",
+          "search_keywords": ["pastel witch hat", "cute witch hat", "pink halloween hat", "kawaii witch hat"]
+        },
+        {
+          "id": "candy_witch_top",
+          "name": "Candy Stripe Dress",
+          "type": "top",
+          "search_keywords": ["candy stripe costume", "cute witch dress", "pastel halloween dress", "kawaii witch costume"]
+        },
+        {
+          "id": "candy_witch_accessory",
+          "name": "Lollipop Wand",
+          "type": "accessory",
+          "search_keywords": ["lollipop wand prop", "candy witch wand", "cute halloween wand", "kawaii wand prop"]
+        }
+      ]
+    },
+    {
+      "id": "eldritch_mage",
+      "name": "Eldritch Mage",
+      "aesthetic": "fantasy",
+      "components": [
+        {
+          "id": "eldritch_mage_hat",
+          "name": "Arcane Hood",
+          "type": "hat",
+          "search_keywords": ["mage hood", "wizard hat halloween", "arcane mage headpiece", "fantasy mage hat"]
+        },
+        {
+          "id": "eldritch_mage_top",
+          "name": "Runic Robe",
+          "type": "top",
+          "search_keywords": ["mage robe", "wizard costume top", "runic robe halloween", "fantasy spellcaster robe"]
+        },
+        {
+          "id": "eldritch_mage_cape",
+          "name": "Star-Void Cloak",
+          "type": "cape",
+          "search_keywords": ["star galaxy cloak", "wizard cape", "eldritch mage cape", "fantasy night sky cape"]
+        },
+        {
+          "id": "eldritch_mage_accessory",
+          "name": "Arcane Staff",
+          "type": "accessory",
+          "search_keywords": ["wizard staff prop", "mage staff halloween", "arcane staff prop", "fantasy staff costume"]
+        }
+      ]
+    }
+  ]
+}

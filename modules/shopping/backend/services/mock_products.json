@@ -1,0 +1,259 @@
+{
+  "_comment": "Mock product data keyed by search keyword (lowercase). Each entry is a list of product options across stores. Used as fallback when SERPAPI_KEY is not set.",
+  "vampire cape": [
+    {
+      "title": "Deluxe Vampire Cape - Satin Black",
+      "price": 18.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Vampire+Cape",
+      "url": "https://www.amazon.com/s?k=vampire+cape"
+    },
+    {
+      "title": "Gothic Dracula Velvet Cape",
+      "price": 24.5,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Gothic+Cape",
+      "url": "https://www.amazon.com/s?k=gothic+dracula+cape"
+    },
+    {
+      "title": "Halloween Vampire Cape Black Satin",
+      "price": 799.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Vampire+Cape+FK",
+      "url": "https://www.flipkart.com/search?q=vampire+cape"
+    },
+    {
+      "title": "Vampire Party Cape for Adults",
+      "price": 349.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Vampire+Cape+M",
+      "url": "https://www.meesho.com/search?q=vampire+cape"
+    }
+  ],
+  "witch hat": [
+    {
+      "title": "Classic Black Witch Hat with Buckle",
+      "price": 12.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Witch+Hat",
+      "url": "https://www.amazon.com/s?k=witch+hat"
+    },
+    {
+      "title": "Deluxe Velvet Pointed Witch Hat",
+      "price": 21.0,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Velvet+Witch+Hat",
+      "url": "https://www.amazon.com/s?k=velvet+witch+hat"
+    },
+    {
+      "title": "Halloween Witch Hat Black Glitter",
+      "price": 549.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Witch+Hat+FK",
+      "url": "https://www.flipkart.com/search?q=witch+hat"
+    },
+    {
+      "title": "Gothic Witch Pointed Hat",
+      "price": 299.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Witch+Hat+M",
+      "url": "https://www.meesho.com/search?q=witch+hat"
+    }
+  ],
+  "skull mask": [
+    {
+      "title": "Realistic Skull Half Mask",
+      "price": 9.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Skull+Mask",
+      "url": "https://www.amazon.com/s?k=skull+mask"
+    },
+    {
+      "title": "Full Face Skeleton Mask Latex",
+      "price": 15.5,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Skeleton+Mask",
+      "url": "https://www.amazon.com/s?k=skeleton+face+mask"
+    },
+    {
+      "title": "Halloween Skeleton Skull Mask",
+      "price": 449.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Skull+Mask+FK",
+      "url": "https://www.flipkart.com/search?q=skull+mask"
+    },
+    {
+      "title": "Bone Face Mask Halloween Prop",
+      "price": 199.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Skull+Mask+M",
+      "url": "https://www.meesho.com/search?q=skull+mask"
+    }
+  ],
+  "pumpkin helmet": [
+    {
+      "title": "LED Pumpkin Jack-o-Lantern Helmet",
+      "price": 32.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Pumpkin+Helmet",
+      "url": "https://www.amazon.com/s?k=pumpkin+helmet"
+    },
+    {
+      "title": "Halloween Pumpkin Head Mask Hat",
+      "price": 22.0,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Pumpkin+Head",
+      "url": "https://www.amazon.com/s?k=pumpkin+head+mask"
+    },
+    {
+      "title": "Jack O Lantern Foam Helmet",
+      "price": 1199.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Pumpkin+FK",
+      "url": "https://www.flipkart.com/search?q=pumpkin+helmet"
+    }
+  ],
+  "reaper scythe prop": [
+    {
+      "title": "Foam Grim Reaper Scythe - 150cm",
+      "price": 14.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Scythe+Prop",
+      "url": "https://www.amazon.com/s?k=reaper+scythe+prop"
+    },
+    {
+      "title": "Light-Up Skeleton Scythe Prop",
+      "price": 19.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Light+Scythe",
+      "url": "https://www.amazon.com/s?k=light+up+scythe"
+    },
+    {
+      "title": "Halloween Reaper Scythe Weapon",
+      "price": 649.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Scythe+FK",
+      "url": "https://www.flipkart.com/search?q=reaper+scythe"
+    },
+    {
+      "title": "Grim Reaper Scythe Party Prop",
+      "price": 299.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Scythe+M",
+      "url": "https://www.meesho.com/search?q=scythe+prop"
+    }
+  ],
+  "dark fairy wings": [
+    {
+      "title": "Black Iridescent Fairy Wings Adult",
+      "price": 16.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Dark+Wings",
+      "url": "https://www.amazon.com/s?k=dark+fairy+wings"
+    },
+    {
+      "title": "Gothic Dark Angel Butterfly Wings",
+      "price": 23.5,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Gothic+Wings",
+      "url": "https://www.amazon.com/s?k=gothic+dark+wings"
+    },
+    {
+      "title": "Halloween Dark Fairy Wings Black",
+      "price": 699.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Dark+Wings+FK",
+      "url": "https://www.flipkart.com/search?q=dark+fairy+wings"
+    },
+    {
+      "title": "Black Shimmer Fairy Wings",
+      "price": 349.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Wings+M",
+      "url": "https://www.meesho.com/search?q=dark+fairy+wings"
+    }
+  ],
+  "pastel witch hat": [
+    {
+      "title": "Pastel Pink Kawaii Witch Hat",
+      "price": 11.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Pastel+Witch+Hat",
+      "url": "https://www.amazon.com/s?k=pastel+witch+hat"
+    },
+    {
+      "title": "Cute Candy-Colour Witch Hat",
+      "price": 8.5,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Candy+Witch+Hat",
+      "url": "https://www.amazon.com/s?k=cute+witch+hat"
+    },
+    {
+      "title": "Kawaii Halloween Witch Hat Pink",
+      "price": 399.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Pastel+Hat+M",
+      "url": "https://www.meesho.com/search?q=pastel+witch+hat"
+    }
+  ],
+  "mage robe": [
+    {
+      "title": "Wizard Mage Robe with Hood - Black/Purple",
+      "price": 34.99,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Mage+Robe",
+      "url": "https://www.amazon.com/s?k=mage+robe+costume"
+    },
+    {
+      "title": "Fantasy Spellcaster Robe with Belt",
+      "price": 28.0,
+      "currency": "USD",
+      "store": "Amazon",
+      "image": "https://placehold.co/200x200?text=Spellcaster+Robe",
+      "url": "https://www.amazon.com/s?k=spellcaster+robe"
+    },
+    {
+      "title": "Halloween Wizard Mage Robe Set",
+      "price": 1299.0,
+      "currency": "INR",
+      "store": "Flipkart",
+      "image": "https://placehold.co/200x200?text=Mage+Robe+FK",
+      "url": "https://www.flipkart.com/search?q=mage+robe"
+    },
+    {
+      "title": "Runic Wizard Robe Costume",
+      "price": 799.0,
+      "currency": "INR",
+      "store": "Meesho",
+      "image": "https://placehold.co/200x200?text=Robe+M",
+      "url": "https://www.meesho.com/search?q=wizard+robe"
+    }
+  ]
+}
