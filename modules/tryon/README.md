@@ -200,3 +200,12 @@ No test calls Cloudflare. `test_cloudflare_flux.py` uses `httpx.MockTransport` t
 - Uploaded photos and reference images are resized to fit within 511 × 511 before upload. Original files are never stored.
 - FLUX.2 [klein] has no `strength` or negative-prompt parameter. Each costume's `negative_prompt` is folded into the edit instruction as "Avoid: …". `strength` stays in `costume_prompts.py` but is no longer sent.
 - Each costume sends its gallery image as the reference (`REFERENCE_IMAGES` in `costume_prompts.py`). Annabelle uses `annabelle.jpg`.
+
+## Embedding in the Kiroween website
+
+`TryOnPage` takes optional props, and without them behaves as before:
+- `embedded` hides its own header and footer.
+- `initialCostumeId` preselects a look; the website passes the catalogue costume's `tryon_id`.
+- `onCostumeChange(id)` reports when the user picks another look.
+
+The website (`web/`, port 5180) serves this module's `public/` folder (costume photos and MediaPipe WASM) and proxies `/api/transform` to port 8000.

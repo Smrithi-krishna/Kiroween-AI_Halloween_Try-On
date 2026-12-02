@@ -12,7 +12,12 @@ const BASE = '/api/shopping';
 
 /** Unwrap a Response: throw on HTTP errors or JSON { error } bodies. */
 async function handleResponse(res) {
-  const json = await res.json();
+  let json;
+  try {
+    json = await res.json();
+  } catch {
+    throw new Error(`The catalogue service returned an unreadable response (HTTP ${res.status}).`);
+  }
   if (!res.ok) {
     throw new Error(json.error || `HTTP ${res.status}`);
   }
@@ -30,7 +35,33 @@ export async function fetchCatalogue() {
 }
 
 /**
+ * GET /api/shopping/costumes
+ * Flat costume list plus facet counts for the filter UI.
+ *
+ * @param {{q?: string, aesthetic?: string, type?: string, tryon?: boolean}} [filters]
+ * @returns {Promise<{costumes: Array, count: number, facets: object}>}
+ */
+export async function fetchCostumes(filters = {}, { signal } = {}) {
+  const params = new URLSearchParams();
+  if (filters.q) params.set('q', filters.q);
+  if (filters.aesthetic) params.set('aesthetic', filters.aesthetic);
+  if (filters.type) params.set('type', filters.type);
+  if (filters.tryon) params.set('tryon', '1');
+  const qs = params.toString();
+  let res;
+  try {
+    res = await fetch(`${BASE}/costumes${qs ? `?${qs}` : ''}`, { signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    throw new Error('Could not reach the costume catalogue. Make sure its backend is running on port 5002.');
+  }
+  return handleResponse(res);
+}
+
+/**
  * POST /api/shopping/products
+ * NOTE: product search now lives in Person 2B's module (POST /api/products/search).
+ * Kept for reference; the catalogue backend does not serve this endpoint.
  * Returns product options for each component in the list.
  *
  * @param {Array<{id: string, name: string, type: string}>} components

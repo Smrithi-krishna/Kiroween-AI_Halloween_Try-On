@@ -217,19 +217,79 @@ MOCK_CATALOGUE: dict[str, list[_T]] = {
     ],
     "dress": [
         ("vintage-doll-dress", "Vintage Cream Doll Dress with Red Ribbons",
-         ("doll", "dress", "vintage", "cream", "white", "red", "ribbon", "lace", "horror"), 1599),
+         ("doll", "dress", "vintage", "cream", "white", "red", "ribbon", "lace", "horror", "antique"), 1599),
         ("gothic-maxi-dress", "Gothic Velvet Maxi Dress",
          ("gothic", "dress", "velvet", "black", "vampire", "maxi"), 1899),
         ("torn-bridal-gown", "Distressed Ghost Bride Gown",
-         ("bride", "gown", "dress", "white", "torn", "ghost", "haunted"), 2199),
+         ("bride", "bridal", "gown", "dress", "white", "torn", "tattered", "ghost", "haunted", "wedding"), 2199),
+        ("budget-bride-dress", "White Lace Bride Costume Dress",
+         ("bride", "bridal", "dress", "white", "lace", "wedding", "ghost"), 1199),
+        ("nun-habit", "Black Nun Habit Robe",
+         ("nun", "habit", "robe", "dress", "black", "white", "horror"), 1299),
+        ("nun-habit-basic", "Nun Costume Dress, Polyester",
+         ("nun", "habit", "dress", "black", "basic"), 799),
+        ("vintage-nurse-dress", "Distressed Vintage Nurse Uniform",
+         ("nurse", "uniform", "dress", "vintage", "distressed", "horror", "white"), 1399),
+        ("nurse-costume-basic", "Nurse Costume Dress",
+         ("nurse", "uniform", "dress", "white", "basic"), 699),
+        ("white-nightgown", "Aged White Cotton Nightgown",
+         ("nightgown", "white", "dress", "aged", "ghost", "girl", "long"), 999),
+        ("cream-bow-dress", "Cream Doll Dress with Large Bow",
+         ("doll", "dress", "cream", "bow", "vintage", "collar"), 1499),
     ],
     "wig": [
         ("braided-blonde-wig", "Blonde Braided Doll Wig with Bangs",
          ("wig", "blonde", "braids", "braided", "doll", "bangs"), 899),
         ("long-black-wig", "Long Straight Black Wig",
-         ("wig", "black", "long", "straight", "ghost", "witch"), 699),
+         ("wig", "black", "long", "straight", "ghost", "witch", "girl"), 699),
+        ("orange-clown-wig", "Curly Orange Clown Wig",
+         ("wig", "orange", "clown", "curly"), 549),
+        ("strawberry-blonde-wig", "Straight Strawberry-Blonde Doll Wig",
+         ("wig", "strawberry", "blonde", "straight", "doll"), 799),
     ],
 }
+
+# Extra items for the try-on costumes added to the catalogue (nun, nurse, clown, bride, dolls).
+MOCK_CATALOGUE["hat"] += [
+    ("nun-veil", "Nun Veil with White Coif",
+     ("nun", "veil", "coif", "headpiece", "black", "white", "hat"), 449),
+    ("vintage-nurse-cap", "Vintage Nurse Cap",
+     ("nurse", "cap", "hat", "vintage", "white"), 249),
+    ("torn-lace-veil", "Torn Lace Bridal Veil",
+     ("veil", "lace", "bridal", "bride", "torn", "ghost", "white", "hat"), 599),
+]
+MOCK_CATALOGUE["mask"] += [
+    ("bandage-face-wrap", "Gauze Bandage Face Wrap",
+     ("bandage", "gauze", "face", "wrap", "mummy", "mask", "horror"), 199),
+    ("white-face-paint", "White Face Paint Cream",
+     ("white", "face", "paint", "pale", "ghost", "clown", "makeup", "mask"), 249),
+    ("demon-makeup-kit", "Demon & Corpse SFX Makeup Kit",
+     ("demon", "corpse", "face", "makeup", "horror", "pale", "sfx", "mask"), 599),
+    ("porcelain-doll-makeup", "Porcelain Doll Makeup Kit",
+     ("porcelain", "doll", "makeup", "face", "paint", "kit", "mask"), 449),
+]
+MOCK_CATALOGUE["accessory"] += [
+    ("red-ribbon-bows", "Red Satin Ribbon Hair Bows, Pair",
+     ("red", "ribbon", "bows", "hair", "satin", "accessory"), 149),
+    ("rosary-necklace", "Wooden Rosary Necklace",
+     ("rosary", "necklace", "cross", "beads", "accessory", "prop"), 199),
+    ("prop-syringe", "Prop Syringe with Bandage Roll",
+     ("syringe", "prop", "fake", "medical", "bandages", "accessory"), 249),
+    ("red-balloon", "Red Latex Balloon with Ribbon",
+     ("red", "balloon", "prop", "accessory"), 99),
+    ("oversized-hair-bow", "Oversized Black Hair Bow",
+     ("hair", "bow", "oversized", "big", "doll", "accessory"), 199),
+    ("dead-flower-bouquet", "Black Rose Dead-Flower Bouquet",
+     ("dead", "flower", "bouquet", "black", "rose", "dried", "accessory", "prop"), 399),
+    ("fairy-lantern", "Gothic Fairy Lantern Prop",
+     ("fairy", "lantern", "prop", "gothic", "accessory", "glow"), 499),
+]
+MOCK_CATALOGUE["top"] += [
+    ("ruffled-clown-suit", "Vintage Ruffled Clown Suit",
+     ("clown", "suit", "ruffled", "collar", "vintage", "costume", "top"), 1799),
+    ("clown-collar-top", "Clown Ruffle Collar Top",
+     ("clown", "collar", "ruffled", "top"), 799),
+]
 
 TYPE_ALIASES = {
     "cloak": "cape", "robe": "cape",
@@ -560,6 +620,9 @@ def search_costume(
             "potential_savings_inr": recommended_total - cheapest_total,
         },
         # Ready for Person 3's POST /api/budget/plan ("components" field).
+        # Only close substitutes are offered (the recommended product plus products at
+        # the alternative threshold): the optimiser may pick any option, including the
+        # cheapest one when nothing fits the budget, so loose matches must not be sent.
         "budget_handoff": [
             {
                 "component_id": c["component_id"],
@@ -575,6 +638,8 @@ def search_costume(
                         "is_mock": p["is_mock"],
                     }
                     for p in c["products"]
+                    if p["product_id"] == c["recommended_product_id"]
+                    or p["relevance"] >= ALTERNATIVE_MIN_RELEVANCE
                 ],
             }
             for c in results if c["products"]

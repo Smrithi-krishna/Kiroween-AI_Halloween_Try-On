@@ -15,7 +15,11 @@ import React, { useState } from 'react';
  *   alternatives         (array) – component-swap options from the optimiser
  *   alternativeCostumes  (array) – ranked costume suggestions
  */
-export default function AlternativeLooks({ alternatives, alternativeCostumes }) {
+/*   currency             (string)  – currency of estimated costs (default from options)
+ *   sampleData           (bool)    – options are sample data: label links as searches
+ *   onSelectCostume      (fn)      – optional: lets the user switch to a suggested costume
+ */
+export default function AlternativeLooks({ alternatives, alternativeCostumes, currency, sampleData = false, onSelectCostume }) {
   const hasSwaps    = alternatives && alternatives.length > 0;
   const hasCostumes = alternativeCostumes && alternativeCostumes.length > 0;
 
@@ -34,7 +38,7 @@ export default function AlternativeLooks({ alternatives, alternativeCostumes }) 
           </p>
           <ul className="budget-alt-swap-list" role="list">
             {alternatives.map((opt, idx) => (
-              <SwapCard key={`${opt.component_id}-${idx}`} option={opt} />
+              <SwapCard key={`${opt.component_id}-${idx}`} option={opt} sampleData={sampleData} />
             ))}
           </ul>
         </section>
@@ -50,6 +54,8 @@ export default function AlternativeLooks({ alternatives, alternativeCostumes }) 
                 key={costume.id}
                 costume={costume}
                 rank={rank + 1}
+                currency={currency ?? alternatives?.[0]?.currency}
+                onSelect={onSelectCostume}
               />
             ))}
           </ol>
@@ -60,15 +66,14 @@ export default function AlternativeLooks({ alternatives, alternativeCostumes }) 
 }
 
 /* ── Component swap card ────────────────────────────────────────────────── */
-function SwapCard({ option }) {
+function SwapCard({ option, sampleData }) {
   return (
     <li className="budget-swap-card">
-      <img
-        className="budget-swap-card__image"
-        src={option.image || 'https://placehold.co/60x60?text=Item'}
-        alt={option.title}
-        loading="lazy"
-      />
+      {option.image ? (
+        <img className="budget-swap-card__image" src={option.image} alt={option.title} loading="lazy" />
+      ) : (
+        <span className="budget-swap-card__image budget-swap-card__image--empty" aria-hidden="true">🎃</span>
+      )}
       <div className="budget-swap-card__body">
         <p className="budget-swap-card__type">
           {option.component_id.replace(/_/g, ' ')}
@@ -87,7 +92,7 @@ function SwapCard({ option }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            View →
+            {sampleData ? 'Search →' : 'View →'}
           </a>
         )}
       </div>
@@ -96,7 +101,7 @@ function SwapCard({ option }) {
 }
 
 /* ── Alternative costume card ───────────────────────────────────────────── */
-function AlternativeCostumeCard({ costume, rank }) {
+function AlternativeCostumeCard({ costume, rank, currency = 'USD', onSelect }) {
   const [expanded, setExpanded] = useState(false);
   const scorePercent = Math.round((costume.combined_score ?? 0) * 100);
   const simPercent   = Math.round((costume.similarity_score ?? 0) * 100);
@@ -127,7 +132,7 @@ function AlternativeCostumeCard({ costume, rank }) {
                 : 'budget-alt-costume__budget-chip--over'
             }`}
           >
-            {costume.within_budget ? '✅' : '⚠️'} ~${costume.estimated_cost.toFixed(2)}
+            {costume.within_budget ? '✅' : '⚠️'} ~{currency} {costume.estimated_cost.toFixed(2)}
           </span>
         </div>
       </div>
@@ -149,6 +154,15 @@ function AlternativeCostumeCard({ costume, rank }) {
       >
         {expanded ? 'Hide components ▲' : 'Show components ▼'}
       </button>
+
+      {onSelect && (
+        <button
+          className="budget-btn budget-btn--primary budget-btn--xs"
+          onClick={() => onSelect(costume)}
+        >
+          Choose this look →
+        </button>
+      )}
 
       {expanded && (
         <ul className="budget-alt-costume__components">

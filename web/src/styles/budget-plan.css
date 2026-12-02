@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Styles for Person 3's plan components (BudgetIndicator, OutfitSummary,
+   AlternativeLooks), which use "budget-" classes that had no stylesheet,
+   plus the embedded variant of their planner (bd- classes in index.css).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.budget-indicator, .budget-outfit, .budget-alternatives {
+  background: var(--kw-surface); color: var(--kw-text);
+  border: 1px solid var(--kw-border); border-radius: var(--kw-radius);
+  box-shadow: var(--kw-shadow); backdrop-filter: blur(14px);
+  padding: 1.25rem; animation: fadeUp .45s var(--kw-ease) both;
+}
+.budget-indicator p, .budget-outfit p, .budget-alternatives p,
+.budget-outfit ul, .budget-alternatives ul, .budget-alternatives ol { margin: 0; padding: 0; list-style: none; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.budget-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  padding: .5rem 1rem; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+  font-family: var(--kw-font-heading); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; transition: transform 200ms var(--kw-ease), border-color 200ms ease;
+}
+.budget-btn:hover { transform: translateY(-1px); }
+.budget-btn--primary { background: linear-gradient(135deg, #e8600a, #f59032); color: #1a0f08; }
+.budget-btn--ghost { background: rgba(0, 0, 0, 0.25); color: var(--kw-text); border-color: var(--kw-border); }
+.budget-btn--ghost:hover { border-color: var(--kw-accent); }
+.budget-btn--sm { padding: .4rem .85rem; }
+.budget-btn--xs { padding: .3rem .7rem; font-size: .65rem; }
+
+/* ── Indicator ─────────────────────────────────────────────────────────── */
+.budget-indicator { display: flex; flex-direction: column; gap: .85rem; }
+.budget-indicator--ok { border-color: rgba(129, 199, 132, 0.55); }
+.budget-indicator--over { border-color: rgba(239, 83, 80, 0.6); }
+.budget-indicator__mock-notice { font-size: .78rem; color: var(--kw-gold); }
+.budget-indicator__badge {
+  align-self: flex-start; padding: .3rem .9rem; border-radius: 999px;
+  font-family: var(--kw-font-heading); font-weight: 700; font-size: .8rem; letter-spacing: .05em;
+}
+.budget-indicator--ok .budget-indicator__badge { background: rgba(129, 199, 132, 0.2); color: #b9f1bb; }
+.budget-indicator--over .budget-indicator__badge { background: rgba(239, 83, 80, 0.2); color: #ffb3b1; }
+.budget-indicator__costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+.budget-indicator__cost-item { display: flex; flex-direction: column; gap: .15rem; padding: .75rem .9rem; border-radius: 14px; background: rgba(0, 0, 0, 0.25); }
+.budget-indicator__cost-label { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--kw-muted); }
+.budget-indicator__cost-value { font-family: var(--kw-font-heading); font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.budget-indicator__cost-value--savings { color: #a5e3a8; }
+.budget-indicator__bar-track { height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.budget-indicator__bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--kw-accent-2), var(--kw-accent)); transition: width 700ms var(--kw-ease); }
+.budget-indicator--over .budget-indicator__bar-fill { background: linear-gradient(90deg, #e8600a, #e53935); }
+.budget-indicator__bar-label { font-size: .75rem; color: var(--kw-muted); }
+
+/* ── Outfit summary ────────────────────────────────────────────────────── */
+.budget-outfit { display: flex; flex-direction: column; gap: 1rem; }
+.budget-outfit__title, .budget-alternatives__title, .budget-breakdown__title {
+  margin: 0; font-family: var(--kw-font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: .02em;
+}
+.budget-breakdown__title { font-family: var(--kw-font-heading); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--kw-muted); margin-bottom: .5rem; }
+.budget-outfit__list { display: flex; flex-direction: column; gap: .6rem; }
+.budget-outfit-item, .budget-swap-card {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: .85rem; align-items: center;
+  padding: .7rem .8rem; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--kw-border);
+}
+.budget-outfit-item__image, .budget-swap-card__image {
+  width: 56px; height: 56px; border-radius: 12px; object-fit: cover;
+  background: radial-gradient(circle at 50% 35%, rgba(123, 63, 168, 0.45), rgba(0, 0, 0, 0.4));
+}
+.budget-outfit-item__image--empty, .budget-swap-card__image--empty { display: grid; place-items: center; font-size: 1.4rem; }
+.budget-outfit-item__body, .budget-swap-card__body { min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
+.budget-outfit-item__type, .budget-swap-card__type { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kw-gold); }
+.budget-outfit-item__title, .budget-swap-card__title { font-weight: 700; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.budget-outfit-item__store, .budget-swap-card__store { font-size: .75rem; color: var(--kw-muted); }
+.budget-outfit-item__score { display: flex; align-items: center; gap: .45rem; margin-top: .2rem; font-size: .68rem; color: var(--kw-muted); }
+.budget-outfit-item__score-track { flex: 1; max-width: 140px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.budget-outfit-item__score-fill { height: 100%; background: linear-gradient(90deg, var(--kw-accent-2), var(--kw-accent)); }
+.budget-outfit-item__right, .budget-swap-card__right { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.budget-outfit-item__price, .budget-swap-card__price { font-family: var(--kw-font-heading); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--kw-gold); }
+
+.budget-owned-analysis { display: flex; flex-direction: column; gap: .5rem; }
+.budget-owned-analysis__toggle { align-self: flex-start; }
+.budget-owned-analysis__list { display: flex; flex-direction: column; gap: .3rem; font-size: .84rem; }
+.budget-owned-analysis__item--covered { color: #b9f1bb; }
+.budget-owned-analysis__item--missing { color: var(--kw-muted); }
+
+.budget-breakdown__table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.budget-breakdown__th, .budget-breakdown__td { text-align: left; padding: .5rem .45rem; border-bottom: 1px solid var(--kw-border); }
+.budget-breakdown__th { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kw-muted); font-weight: 700; }
+.budget-breakdown__td { text-transform: capitalize; }
+.budget-breakdown__th--price, .budget-breakdown__td--price { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.budget-breakdown__total-row .budget-breakdown__td { border-bottom: none; font-weight: 700; padding-top: .75rem; }
+.budget-breakdown__td--total { color: var(--kw-gold); font-size: 1rem; }
+
+/* ── Alternatives ──────────────────────────────────────────────────────── */
+.budget-alternatives { display: flex; flex-direction: column; gap: 1rem; }
+.budget-alternatives__section { display: flex; flex-direction: column; gap: .6rem; }
+.budget-alternatives__subtitle { margin: 0; font-family: var(--kw-font-heading); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.budget-alternatives__hint { font-size: .8rem; color: var(--kw-muted); }
+.budget-alt-swap-list { display: flex; flex-direction: column; gap: .5rem; }
+.budget-alt-costume-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: .75rem; }
+.budget-alt-costume {
+  position: relative; display: flex; flex-direction: column; gap: .6rem; align-items: flex-start;
+  padding: 1rem; border-radius: 16px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--kw-border);
+  transition: border-color 200ms ease, transform 250ms var(--kw-ease);
+}
+.budget-alt-costume:hover { border-color: var(--kw-accent); transform: translateY(-2px); }
+.budget-alt-costume--over { opacity: .85; }
+.budget-alt-costume__rank { position: absolute; top: .7rem; right: .8rem; font-family: var(--kw-font-display); font-size: 1.3rem; color: var(--kw-accent); }
+.budget-alt-costume__header { display: flex; flex-direction: column; gap: .4rem; width: 100%; }
+.budget-alt-costume__meta { display: flex; flex-direction: column; }
+.budget-alt-costume__aesthetic { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kw-muted); }
+.budget-alt-costume__name { margin: 0; font-family: var(--kw-font-heading); font-size: 1rem; padding-right: 2rem; }
+.budget-alt-costume__scores { display: flex; flex-wrap: wrap; gap: .35rem; }
+.budget-alt-costume__score-chip, .budget-alt-costume__budget-chip { font-size: .7rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.budget-alt-costume__budget-chip--ok { color: #b9f1bb; }
+.budget-alt-costume__budget-chip--over { color: #ffb3b1; }
+.budget-alt-costume__bar-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.budget-alt-costume__bar-fill { height: 100%; background: linear-gradient(90deg, var(--kw-accent-2), var(--kw-accent)); }
+.budget-alt-costume__components { display: flex; flex-wrap: wrap; gap: .3rem; }
+.budget-alt-costume__component-chip { font-size: .72rem; padding: .15rem .5rem; border-radius: 8px; background: rgba(0, 0, 0, 0.3); }
+.budget-alt-costume__component-type { font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kw-gold); margin-right: .3rem; }
+
+/* ── Person 3's planner, embedded ──────────────────────────────────────── */
+.bd-app--embedded { min-height: 0; color: var(--kw-text); font-family: var(--kw-font-body); }
+.bd-app--embedded .bd-content { max-width: none; padding: 0; }
+.bd-embedded-bar { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+
+@media (max-width: 540px) {
+  .budget-outfit-item, .budget-swap-card { grid-template-columns: 44px minmax(0, 1fr); }
+  .budget-outfit-item__image, .budget-swap-card__image { width: 44px; height: 44px; }
+  .budget-outfit-item__right, .budget-swap-card__right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+}

@@ -6,6 +6,10 @@
   z-index: 1;
 }
 
+/* Inside a host app: no full-height page, host controls outer spacing */
+.embedded { min-height: 0; }
+.embedded .main { padding-top: 0; padding-left: 0; padding-right: 0; max-width: none; }
+
 /* ─── Main layout ────────────────────────────── */
 .main {
   flex: 1;

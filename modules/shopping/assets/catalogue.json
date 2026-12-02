@@ -1,27 +1,51 @@
 {
+  "version": 2,
+  "_comment": "Costume catalogue (Person 2A). image paths are served from modules/tryon/frontend/public; image null = illustration. tryon_id links to the AI Try-On costume ids.",
   "costumes": [
     {
       "id": "vampire",
       "name": "Vampire Lord",
       "aesthetic": "gothic",
+      "description": "An aristocratic night-walker in a high-collared satin cape, ruffled Victorian shirt and a blood-red medallion.",
+      "image": "/costumes/gothic-vampire.jpg",
+      "tryon_id": "vampire",
+      "highlights": [
+        "Classic",
+        "Elegant"
+      ],
       "components": [
         {
           "id": "vampire_cape",
           "name": "Vampire Cape",
           "type": "cape",
-          "search_keywords": ["vampire cape", "dracula cape", "black satin cape", "gothic cape"]
+          "search_keywords": [
+            "vampire cape",
+            "dracula cape",
+            "black satin cape",
+            "gothic cape"
+          ]
         },
         {
           "id": "vampire_top",
           "name": "Vampire Dress Shirt",
           "type": "top",
-          "search_keywords": ["vampire shirt", "dracula costume top", "gothic ruffled shirt", "victorian vampire top"]
+          "search_keywords": [
+            "vampire shirt",
+            "dracula costume top",
+            "gothic ruffled shirt",
+            "victorian vampire top"
+          ]
         },
         {
           "id": "vampire_accessory",
           "name": "Vampire Fangs & Medallion",
           "type": "accessory",
-          "search_keywords": ["vampire fangs", "dracula medallion", "gothic brooch", "vampire accessory kit"]
+          "search_keywords": [
+            "vampire fangs",
+            "dracula medallion",
+            "gothic brooch",
+            "vampire accessory kit"
+          ]
         }
       ]
     },
@@ -29,24 +53,46 @@
       "id": "witch",
       "name": "Shadow Witch",
       "aesthetic": "gothic",
+      "description": "A shadowy coven witch with a pointed hat, sweeping hooded cloak, broom and a crescent-moon amulet.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Classic",
+        "Easy to assemble"
+      ],
       "components": [
         {
           "id": "witch_hat",
           "name": "Witch Hat",
           "type": "hat",
-          "search_keywords": ["witch hat", "halloween witch hat", "pointed black hat", "gothic witch hat"]
+          "search_keywords": [
+            "witch hat",
+            "halloween witch hat",
+            "pointed black hat",
+            "gothic witch hat"
+          ]
         },
         {
           "id": "witch_cape",
           "name": "Witch Cloak",
           "type": "cape",
-          "search_keywords": ["witch cloak", "black witch cape", "halloween witch robe", "gothic cloak"]
+          "search_keywords": [
+            "witch cloak",
+            "black witch cape",
+            "halloween witch robe",
+            "gothic cloak"
+          ]
         },
         {
           "id": "witch_accessory",
           "name": "Witch Broom & Amulet",
           "type": "accessory",
-          "search_keywords": ["witch broom prop", "witch amulet", "halloween witch accessory", "spell book prop"]
+          "search_keywords": [
+            "witch broom prop",
+            "witch amulet",
+            "halloween witch accessory",
+            "spell book prop"
+          ]
         }
       ]
     },
@@ -54,24 +100,46 @@
       "id": "ghost",
       "name": "Ethereal Ghost",
       "aesthetic": "horror",
+      "description": "A drifting spirit in a sheer veil and tattered white shroud, rattling a haunted chain.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Budget-friendly",
+        "Quick"
+      ],
       "components": [
         {
           "id": "ghost_mask",
           "name": "Ghost Face Veil",
           "type": "mask",
-          "search_keywords": ["ghost veil", "ghost face mask", "white sheer mask", "halloween ghost mask"]
+          "search_keywords": [
+            "ghost veil",
+            "ghost face mask",
+            "white sheer mask",
+            "halloween ghost mask"
+          ]
         },
         {
           "id": "ghost_top",
           "name": "Ghostly Shroud",
           "type": "top",
-          "search_keywords": ["ghost costume shroud", "white tattered robe", "ghost outfit", "ethereal white costume top"]
+          "search_keywords": [
+            "ghost costume shroud",
+            "white tattered robe",
+            "ghost outfit",
+            "ethereal white costume top"
+          ]
         },
         {
           "id": "ghost_accessory",
           "name": "Ghostly Chain",
           "type": "accessory",
-          "search_keywords": ["ghost chain prop", "haunted chain accessory", "ghost costume accessory", "spirit chain"]
+          "search_keywords": [
+            "ghost chain prop",
+            "haunted chain accessory",
+            "ghost costume accessory",
+            "spirit chain"
+          ]
         }
       ]
     },
@@ -79,24 +147,46 @@
       "id": "skeleton",
       "name": "Bone Reaper",
       "aesthetic": "horror",
+      "description": "A grim reaper of bones: skull mask, glow-in-the-dark skeleton bodysuit and a looming scythe.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Glow effect",
+        "Bold"
+      ],
       "components": [
         {
           "id": "skeleton_mask",
           "name": "Skull Mask",
           "type": "mask",
-          "search_keywords": ["skull mask", "skeleton face mask", "bone mask halloween", "day of the dead mask"]
+          "search_keywords": [
+            "skull mask",
+            "skeleton face mask",
+            "bone mask halloween",
+            "day of the dead mask"
+          ]
         },
         {
           "id": "skeleton_top",
           "name": "Skeleton Bodysuit",
           "type": "top",
-          "search_keywords": ["skeleton bodysuit", "skull print top", "bone costume shirt", "halloween skeleton costume"]
+          "search_keywords": [
+            "skeleton bodysuit",
+            "skull print top",
+            "bone costume shirt",
+            "halloween skeleton costume"
+          ]
         },
         {
           "id": "skeleton_accessory",
           "name": "Scythe Prop",
           "type": "accessory",
-          "search_keywords": ["reaper scythe prop", "skeleton scythe", "halloween scythe", "grim reaper weapon prop"]
+          "search_keywords": [
+            "reaper scythe prop",
+            "skeleton scythe",
+            "halloween scythe",
+            "grim reaper weapon prop"
+          ]
         }
       ]
     },
@@ -104,30 +194,57 @@
       "id": "pumpkin_knight",
       "name": "Pumpkin Knight",
       "aesthetic": "fantasy",
+      "description": "A harvest-moon champion with a carved pumpkin helm, armour tabard, autumn battle cape and an enchanted sword.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Fantasy",
+        "Statement"
+      ],
       "components": [
         {
           "id": "pumpkin_knight_hat",
           "name": "Pumpkin Helm",
           "type": "hat",
-          "search_keywords": ["pumpkin helmet", "jack o lantern helm", "halloween knight hat", "carved pumpkin headpiece"]
+          "search_keywords": [
+            "pumpkin helmet",
+            "jack o lantern helm",
+            "halloween knight hat",
+            "carved pumpkin headpiece"
+          ]
         },
         {
           "id": "pumpkin_knight_top",
           "name": "Knight Armour Tabard",
           "type": "top",
-          "search_keywords": ["knight costume top", "halloween armour shirt", "pumpkin knight costume", "fantasy armour tabard"]
+          "search_keywords": [
+            "knight costume top",
+            "halloween armour shirt",
+            "pumpkin knight costume",
+            "fantasy armour tabard"
+          ]
         },
         {
           "id": "pumpkin_knight_cape",
           "name": "Autumn Battle Cape",
           "type": "cape",
-          "search_keywords": ["orange knight cape", "autumn fantasy cape", "pumpkin knight cloak", "halloween fantasy cape"]
+          "search_keywords": [
+            "orange knight cape",
+            "autumn fantasy cape",
+            "pumpkin knight cloak",
+            "halloween fantasy cape"
+          ]
         },
         {
           "id": "pumpkin_knight_accessory",
           "name": "Enchanted Sword Prop",
           "type": "accessory",
-          "search_keywords": ["fantasy sword prop", "halloween knight sword", "pumpkin knight weapon", "foam sword prop"]
+          "search_keywords": [
+            "fantasy sword prop",
+            "halloween knight sword",
+            "pumpkin knight weapon",
+            "foam sword prop"
+          ]
         }
       ]
     },
@@ -135,30 +252,57 @@
       "id": "dark_fairy",
       "name": "Dark Fairy",
       "aesthetic": "gothic",
+      "description": "A fae of the dark woods with a thorn crown, torn bodice, iridescent wings and a glowing lantern.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Ethereal",
+        "Photogenic"
+      ],
       "components": [
         {
           "id": "dark_fairy_hat",
           "name": "Thorn Crown",
           "type": "hat",
-          "search_keywords": ["dark fairy crown", "thorn headpiece", "gothic fairy headband", "black flower crown"]
+          "search_keywords": [
+            "dark fairy crown",
+            "thorn headpiece",
+            "gothic fairy headband",
+            "black flower crown"
+          ]
         },
         {
           "id": "dark_fairy_top",
           "name": "Torn Fairy Bodice",
           "type": "top",
-          "search_keywords": ["dark fairy costume top", "gothic fairy bodice", "torn fairy dress top", "black fairy corset"]
+          "search_keywords": [
+            "dark fairy costume top",
+            "gothic fairy bodice",
+            "torn fairy dress top",
+            "black fairy corset"
+          ]
         },
         {
           "id": "dark_fairy_cape",
           "name": "Iridescent Dark Wings",
           "type": "cape",
-          "search_keywords": ["dark fairy wings", "black iridescent wings", "gothic fairy wings", "halloween fairy wings"]
+          "search_keywords": [
+            "dark fairy wings",
+            "black iridescent wings",
+            "gothic fairy wings",
+            "halloween fairy wings"
+          ]
         },
         {
           "id": "dark_fairy_accessory",
           "name": "Enchanted Lantern",
           "type": "accessory",
-          "search_keywords": ["fairy lantern prop", "dark fairy accessory", "gothic lantern prop", "halloween lantern"]
+          "search_keywords": [
+            "fairy lantern prop",
+            "dark fairy accessory",
+            "gothic lantern prop",
+            "halloween lantern"
+          ]
         }
       ]
     },
@@ -166,24 +310,46 @@
       "id": "candy_witch",
       "name": "Candy Witch",
       "aesthetic": "cute",
+      "description": "A sugar-sweet witch in pastel stripes with a pink pointed hat and a giant lollipop wand.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Cute",
+        "Kid-friendly"
+      ],
       "components": [
         {
           "id": "candy_witch_hat",
           "name": "Pastel Witch Hat",
           "type": "hat",
-          "search_keywords": ["pastel witch hat", "cute witch hat", "pink halloween hat", "kawaii witch hat"]
+          "search_keywords": [
+            "pastel witch hat",
+            "cute witch hat",
+            "pink halloween hat",
+            "kawaii witch hat"
+          ]
         },
         {
           "id": "candy_witch_top",
           "name": "Candy Stripe Dress",
           "type": "top",
-          "search_keywords": ["candy stripe costume", "cute witch dress", "pastel halloween dress", "kawaii witch costume"]
+          "search_keywords": [
+            "candy stripe costume",
+            "cute witch dress",
+            "pastel halloween dress",
+            "kawaii witch costume"
+          ]
         },
         {
           "id": "candy_witch_accessory",
           "name": "Lollipop Wand",
           "type": "accessory",
-          "search_keywords": ["lollipop wand prop", "candy witch wand", "cute halloween wand", "kawaii wand prop"]
+          "search_keywords": [
+            "lollipop wand prop",
+            "candy witch wand",
+            "cute halloween wand",
+            "kawaii wand prop"
+          ]
         }
       ]
     },
@@ -191,30 +357,412 @@
       "id": "eldritch_mage",
       "name": "Eldritch Mage",
       "aesthetic": "fantasy",
+      "description": "A spellcaster from beyond the stars: arcane hood, runic robe, star-void cloak and a staff with an orb.",
+      "image": null,
+      "tryon_id": null,
+      "highlights": [
+        "Fantasy",
+        "Layered"
+      ],
       "components": [
         {
           "id": "eldritch_mage_hat",
           "name": "Arcane Hood",
           "type": "hat",
-          "search_keywords": ["mage hood", "wizard hat halloween", "arcane mage headpiece", "fantasy mage hat"]
+          "search_keywords": [
+            "mage hood",
+            "wizard hat halloween",
+            "arcane mage headpiece",
+            "fantasy mage hat"
+          ]
         },
         {
           "id": "eldritch_mage_top",
           "name": "Runic Robe",
           "type": "top",
-          "search_keywords": ["mage robe", "wizard costume top", "runic robe halloween", "fantasy spellcaster robe"]
+          "search_keywords": [
+            "mage robe",
+            "wizard costume top",
+            "runic robe halloween",
+            "fantasy spellcaster robe"
+          ]
         },
         {
           "id": "eldritch_mage_cape",
           "name": "Star-Void Cloak",
           "type": "cape",
-          "search_keywords": ["star galaxy cloak", "wizard cape", "eldritch mage cape", "fantasy night sky cape"]
+          "search_keywords": [
+            "star galaxy cloak",
+            "wizard cape",
+            "eldritch mage cape",
+            "fantasy night sky cape"
+          ]
         },
         {
           "id": "eldritch_mage_accessory",
           "name": "Arcane Staff",
           "type": "accessory",
-          "search_keywords": ["wizard staff prop", "mage staff halloween", "arcane staff prop", "fantasy staff costume"]
+          "search_keywords": [
+            "wizard staff prop",
+            "mage staff halloween",
+            "arcane staff prop",
+            "fantasy staff costume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "annabelle",
+      "name": "Annabelle Inspired",
+      "aesthetic": "horror",
+      "description": "The haunted porcelain doll: cream lace dress with red ribbons, blonde braids with bangs and cracked doll makeup.",
+      "image": "/costumes/annabelle.jpg",
+      "tryon_id": "annabelle",
+      "highlights": [
+        "Live AR try-on",
+        "Iconic"
+      ],
+      "components": [
+        {
+          "id": "annabelle_dress",
+          "name": "Vintage Doll Dress",
+          "type": "dress",
+          "search_keywords": [
+            "vintage doll dress",
+            "cream lace dress",
+            "red ribbon dress",
+            "antique doll costume"
+          ]
+        },
+        {
+          "id": "annabelle_wig",
+          "name": "Braided Doll Wig",
+          "type": "wig",
+          "search_keywords": [
+            "blonde braided wig",
+            "doll wig with bangs",
+            "braids wig"
+          ]
+        },
+        {
+          "id": "annabelle_makeup",
+          "name": "Porcelain Doll Makeup",
+          "type": "mask",
+          "search_keywords": [
+            "doll face paint",
+            "porcelain makeup kit",
+            "face paint kit"
+          ]
+        },
+        {
+          "id": "annabelle_accessory",
+          "name": "Red Ribbon Bows",
+          "type": "accessory",
+          "search_keywords": [
+            "red ribbon bows",
+            "hair ribbon accessory",
+            "satin ribbon bows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nun",
+      "name": "The Demon Nun",
+      "aesthetic": "horror",
+      "description": "A cursed abbey spectre in a black-and-white habit and veil, with ashen skin and hollow eyes.",
+      "image": "/costumes/demon-nun.jpg",
+      "tryon_id": "nun",
+      "highlights": [
+        "AI try-on",
+        "Terrifying"
+      ],
+      "components": [
+        {
+          "id": "nun_habit",
+          "name": "Black Nun Habit",
+          "type": "dress",
+          "search_keywords": [
+            "nun habit costume",
+            "black nun robe",
+            "nun dress"
+          ]
+        },
+        {
+          "id": "nun_veil",
+          "name": "Nun Veil & Coif",
+          "type": "hat",
+          "search_keywords": [
+            "nun veil",
+            "nun headpiece",
+            "nun coif"
+          ]
+        },
+        {
+          "id": "nun_makeup",
+          "name": "Demon Face Makeup",
+          "type": "mask",
+          "search_keywords": [
+            "demon face paint",
+            "horror face makeup",
+            "pale demon makeup"
+          ]
+        },
+        {
+          "id": "nun_accessory",
+          "name": "Rosary Necklace",
+          "type": "accessory",
+          "search_keywords": [
+            "rosary necklace",
+            "cross necklace prop",
+            "rosary beads"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horror_nurse",
+      "name": "Haunted Nurse",
+      "aesthetic": "horror",
+      "description": "A nurse from an abandoned ward: distressed vintage uniform, bandaged face and an unsettling prop syringe.",
+      "image": "/costumes/haunted-nurse.jpg",
+      "tryon_id": "horror_nurse",
+      "highlights": [
+        "AI try-on",
+        "Psychological"
+      ],
+      "components": [
+        {
+          "id": "nurse_uniform",
+          "name": "Distressed Nurse Uniform",
+          "type": "dress",
+          "search_keywords": [
+            "vintage nurse uniform",
+            "distressed nurse dress",
+            "horror nurse costume"
+          ]
+        },
+        {
+          "id": "nurse_cap",
+          "name": "Vintage Nurse Cap",
+          "type": "hat",
+          "search_keywords": [
+            "nurse cap",
+            "vintage nurse hat"
+          ]
+        },
+        {
+          "id": "nurse_mask",
+          "name": "Bandage Face Wrap",
+          "type": "mask",
+          "search_keywords": [
+            "bandage face wrap",
+            "mummy bandage mask",
+            "gauze face mask"
+          ]
+        },
+        {
+          "id": "nurse_accessory",
+          "name": "Prop Syringe & Bandages",
+          "type": "accessory",
+          "search_keywords": [
+            "prop syringe",
+            "fake syringe",
+            "medical bandages prop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samara",
+      "name": "Cursed Ghost Girl",
+      "aesthetic": "horror",
+      "description": "The girl from the well: long wet black hair over the face, an aged white nightgown and deathly pale skin.",
+      "image": "/costumes/cursed-ghost.jpg",
+      "tryon_id": "samara",
+      "highlights": [
+        "AI try-on",
+        "Minimal"
+      ],
+      "components": [
+        {
+          "id": "samara_dress",
+          "name": "Aged White Nightgown",
+          "type": "dress",
+          "search_keywords": [
+            "white nightgown",
+            "aged white dress",
+            "ghost girl dress"
+          ]
+        },
+        {
+          "id": "samara_wig",
+          "name": "Long Black Wig",
+          "type": "wig",
+          "search_keywords": [
+            "long black wig",
+            "straight black wig",
+            "ghost girl wig"
+          ]
+        },
+        {
+          "id": "samara_makeup",
+          "name": "Pale Ghost Makeup",
+          "type": "mask",
+          "search_keywords": [
+            "pale ghost makeup",
+            "white face paint",
+            "ghost face paint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pennywise",
+      "name": "Creepy Clown",
+      "aesthetic": "horror",
+      "description": "A sinister circus clown with a ruffled vintage suit, wild orange hair, white face paint and a red balloon.",
+      "image": "/costumes/creepy-clown.jpg",
+      "tryon_id": "pennywise",
+      "highlights": [
+        "AI try-on",
+        "Crowd favourite"
+      ],
+      "components": [
+        {
+          "id": "clown_suit",
+          "name": "Ruffled Clown Suit",
+          "type": "top",
+          "search_keywords": [
+            "ruffled clown suit",
+            "vintage clown costume",
+            "clown collar costume"
+          ]
+        },
+        {
+          "id": "clown_wig",
+          "name": "Orange Clown Wig",
+          "type": "wig",
+          "search_keywords": [
+            "orange clown wig",
+            "curly clown wig"
+          ]
+        },
+        {
+          "id": "clown_makeup",
+          "name": "Clown Face Paint Kit",
+          "type": "mask",
+          "search_keywords": [
+            "clown face paint",
+            "white face paint kit",
+            "face paint kit"
+          ]
+        },
+        {
+          "id": "clown_accessory",
+          "name": "Red Balloon Prop",
+          "type": "accessory",
+          "search_keywords": [
+            "red balloon prop",
+            "red balloon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3gan",
+      "name": "Possessed Doll",
+      "aesthetic": "cute",
+      "description": "An uncannily perfect companion doll: cream dress with a big bow, sleek straight hair and flawless doll skin.",
+      "image": "/costumes/possessed-doll.jpg",
+      "tryon_id": "m3gan",
+      "highlights": [
+        "AI try-on",
+        "Uncanny"
+      ],
+      "components": [
+        {
+          "id": "m3gan_dress",
+          "name": "Cream Bow Doll Dress",
+          "type": "dress",
+          "search_keywords": [
+            "cream doll dress with bow",
+            "vintage cream dress",
+            "doll costume dress"
+          ]
+        },
+        {
+          "id": "m3gan_wig",
+          "name": "Straight Strawberry-Blonde Wig",
+          "type": "wig",
+          "search_keywords": [
+            "strawberry blonde wig",
+            "straight doll wig"
+          ]
+        },
+        {
+          "id": "m3gan_accessory",
+          "name": "Oversized Hair Bow",
+          "type": "accessory",
+          "search_keywords": [
+            "oversized hair bow",
+            "big hair bow",
+            "doll hair bow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haunted_bride",
+      "name": "Haunted Bride",
+      "aesthetic": "gothic",
+      "description": "A jilted spirit in a torn bridal gown and tattered lace veil, clutching a bouquet of dead flowers.",
+      "image": "/costumes/haunted-bride.jpg",
+      "tryon_id": "haunted_bride",
+      "highlights": [
+        "AI try-on",
+        "Dramatic"
+      ],
+      "components": [
+        {
+          "id": "bride_gown",
+          "name": "Tattered Bridal Gown",
+          "type": "dress",
+          "search_keywords": [
+            "tattered bridal gown",
+            "ghost bride gown",
+            "torn wedding dress"
+          ]
+        },
+        {
+          "id": "bride_veil",
+          "name": "Torn Lace Veil",
+          "type": "hat",
+          "search_keywords": [
+            "torn lace veil",
+            "bridal veil",
+            "ghost bride veil"
+          ]
+        },
+        {
+          "id": "bride_makeup",
+          "name": "Ghostly Pale Makeup",
+          "type": "mask",
+          "search_keywords": [
+            "pale ghost makeup",
+            "corpse bride makeup",
+            "white face paint"
+          ]
+        },
+        {
+          "id": "bride_accessory",
+          "name": "Dead-Flower Bouquet",
+          "type": "accessory",
+          "search_keywords": [
+            "dead flower bouquet",
+            "black rose bouquet",
+            "dried flower bouquet"
+          ]
         }
       ]
     }

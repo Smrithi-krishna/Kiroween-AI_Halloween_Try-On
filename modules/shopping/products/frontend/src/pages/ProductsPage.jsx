@@ -17,8 +17,9 @@ import styles from './ProductsPage.module.css'
  *             When omitted (standalone mode), sample costumes are loaded from the backend.
  *   onResults Optional. Called with the full search response, e.g. to pass
  *             `budget_handoff` to Person 3's budget planner.
+ *   embedded  Optional. Hide this page's own hero and footer (host app provides them).
  */
-export default function ProductsPage({ costume: costumeProp = null, onResults }) {
+export default function ProductsPage({ costume: costumeProp = null, onResults, embedded = false }) {
   const standalone = !costumeProp
 
   const [samples, setSamples] = useState([])
@@ -85,18 +86,20 @@ export default function ProductsPage({ costume: costumeProp = null, onResults })
   const summary = data?.summary
 
   return (
-    <div className={styles.page}>
-      <header className={styles.hero}>
-        <div className={styles.heroInner}>
-          <span className={`${styles.heroIcon} anim-float`} aria-hidden="true">🛒</span>
-          <div>
-            <h1 className={styles.heroTitle}>Costume Marketplace</h1>
-            <p className={styles.heroSubtitle}>Find every piece · Compare merchants · Save on the spell</p>
+    <div className={`${styles.page} ${embedded ? styles.embedded : ''}`}>
+      {!embedded && (
+        <header className={styles.hero}>
+          <div className={styles.heroInner}>
+            <span className={`${styles.heroIcon} anim-float`} aria-hidden="true">🛒</span>
+            <div>
+              <h1 className={styles.heroTitle}>Costume Marketplace</h1>
+              <p className={styles.heroSubtitle}>Find every piece · Compare merchants · Save on the spell</p>
+            </div>
+            <span className={`${styles.heroIcon} anim-float`} style={{ animationDelay: '0.6s' }} aria-hidden="true">🎃</span>
           </div>
-          <span className={`${styles.heroIcon} anim-float`} style={{ animationDelay: '0.6s' }} aria-hidden="true">🎃</span>
-        </div>
-        <div className={styles.divider} aria-hidden="true" />
-      </header>
+          <div className={styles.divider} aria-hidden="true" />
+        </header>
+      )}
 
       <main className={styles.main}>
         {/* ── Costume + sort controls ───────────────────────────────────── */}
@@ -222,12 +225,14 @@ export default function ProductsPage({ costume: costumeProp = null, onResults })
         )}
       </main>
 
-      <footer className={styles.footer}>
-        <p>
-          Kiroween Costume Marketplace · Prices in INR ·{' '}
-          {data?.is_live === false ? 'Sample data for demonstration' : 'Product discovery'}
-        </p>
-      </footer>
+      {!embedded && (
+        <footer className={styles.footer}>
+          <p>
+            Kiroween Costume Marketplace · Prices in INR ·{' '}
+            {data?.is_live === false ? 'Sample data for demonstration' : 'Product discovery'}
+          </p>
+        </footer>
+      )}
     </div>
   )
 }

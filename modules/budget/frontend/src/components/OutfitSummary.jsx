@@ -11,8 +11,9 @@ import React, { useState } from 'react';
  * Props
  *   outfit        (array)       – chosen options from the plan response
  *   ownedAnalysis (object|null) – from response.owned_analysis
+ *   sampleData    (bool)        ? items are sample data: label links as searches
  */
-export default function OutfitSummary({ outfit, ownedAnalysis }) {
+export default function OutfitSummary({ outfit, ownedAnalysis, sampleData = false }) {
   const [showOwned, setShowOwned] = useState(true);
 
   if (!outfit || outfit.length === 0) return null;
@@ -63,7 +64,7 @@ export default function OutfitSummary({ outfit, ownedAnalysis }) {
       {/* ── Outfit items ─────────────────────────────────────────── */}
       <ul className="budget-outfit__list" role="list">
         {outfit.map((item, idx) => (
-          <OutfitItem key={`${item.component_id}-${idx}`} item={item} />
+          <OutfitItem key={`${item.component_id}-${idx}`} item={item} sampleData={sampleData} />
         ))}
       </ul>
 
@@ -74,17 +75,16 @@ export default function OutfitSummary({ outfit, ownedAnalysis }) {
 }
 
 /* ── Individual outfit item card ────────────────────────────────────────── */
-function OutfitItem({ item }) {
+function OutfitItem({ item, sampleData }) {
   const scorePercent = Math.round((item.similarity_score ?? 0) * 100);
 
   return (
     <li className="budget-outfit-item">
-      <img
-        className="budget-outfit-item__image"
-        src={item.image || 'https://placehold.co/80x80?text=No+Image'}
-        alt={item.title}
-        loading="lazy"
-      />
+      {item.image ? (
+        <img className="budget-outfit-item__image" src={item.image} alt={item.title} loading="lazy" />
+      ) : (
+        <span className="budget-outfit-item__image budget-outfit-item__image--empty" aria-hidden="true">🎃</span>
+      )}
 
       <div className="budget-outfit-item__body">
         <p className="budget-outfit-item__type">
@@ -117,7 +117,7 @@ function OutfitItem({ item }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Buy →
+            {sampleData ? 'Search →' : 'Buy →'}
           </a>
         )}
       </div>

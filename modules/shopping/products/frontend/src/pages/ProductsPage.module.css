@@ -1,3 +1,7 @@
+/* Inside a host app: host provides hero, footer and outer spacing */
+.embedded { min-height: 0; }
+.embedded .main { padding-top: 0; padding-left: 0; padding-right: 0; max-width: none; }
+
 .page {
   position: relative;
   display: flex;
@@ -144,8 +148,9 @@
   align-items: flex-start;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-lg);
-  background: rgba(245, 200, 66, 0.07);
-  border: 1px solid rgba(245, 200, 66, 0.35);
+  /* Dark surface so the notice stays legible on both dark and light page backgrounds */
+  background: rgba(14, 11, 20, 0.82);
+  border: 1px solid rgba(245, 200, 66, 0.45);
   font-size: 0.82rem;
   color: var(--color-bone);
 }

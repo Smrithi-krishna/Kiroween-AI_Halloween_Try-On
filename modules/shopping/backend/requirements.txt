@@ -1,0 +1,4 @@
+# Costume catalogue backend (Person 2A)
+flask>=3.0,<4.0
+flask-cors>=4.0,<5.0
+pytest>=8.0

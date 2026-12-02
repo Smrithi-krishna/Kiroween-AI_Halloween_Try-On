@@ -31,24 +31,31 @@ const DEFAULT_ITEMS = [
 const CURRENCY_SYMBOLS = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
 const LS_KEY = 'kiroween_budget_v1';
 
-function loadState() {
+function loadState(key = LS_KEY) {
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : null;
   } catch { return null; }
 }
 
-export default function App() {
-  const saved = loadState();
+/**
+ * Props (all optional; omitted = standalone planner as before)
+ *   embedded       hide the hero header and fixed background (host app provides them)
+ *   initialItems   seed the shopping list, e.g. with the optimised outfit
+ *   initialBudget  seed the budget
+ *   storageKey     localStorage key (lets a host keep its own saved state)
+ */
+export default function App({ embedded = false, initialItems = null, initialBudget = null, storageKey = LS_KEY } = {}) {
+  const saved = initialItems ? null : loadState(storageKey);
 
-  const [budget,   setBudget]   = useState(saved?.budget   ?? 5000);
+  const [budget,   setBudget]   = useState(initialBudget ?? saved?.budget   ?? 5000);
   const [currency, setCurrency] = useState(saved?.currency ?? 'INR');
-  const [items,    setItems]    = useState(saved?.items    ?? DEFAULT_ITEMS);
+  const [items,    setItems]    = useState(initialItems ?? saved?.items    ?? DEFAULT_ITEMS);
 
   // Persist to localStorage on every change
   useEffect(() => {
-    localStorage.setItem(LS_KEY, JSON.stringify({ budget, currency, items }));
-  }, [budget, currency, items]);
+    localStorage.setItem(storageKey, JSON.stringify({ budget, currency, items }));
+  }, [budget, currency, items, storageKey]);
 
   // ── Derived totals ────────────────────────────────────────────────────────
   const estimated = items
@@ -81,20 +88,28 @@ export default function App() {
     setItems(prev => prev.map(i => i.id === id ? { ...i, owned: true, selected: false } : i)), []);
 
   const reset = () => {
-    setItems(DEFAULT_ITEMS);
-    setBudget(5000);
+    setItems(initialItems ?? DEFAULT_ITEMS);
+    setBudget(initialBudget ?? 5000);
     setCurrency('INR');
   };
 
   const sym = CURRENCY_SYMBOLS[currency] ?? currency;
 
   return (
-    <div className="bd-app">
+    <div className={`bd-app${embedded ? ' bd-app--embedded' : ''}`}>
       {/* Background image layer — sits behind everything */}
-      <div className="bd-bg" aria-hidden="true" />
+      {!embedded && <div className="bd-bg" aria-hidden="true" />}
 
       <div className="bd-content">
-        <Header onReset={reset} />
+        {embedded ? (
+          <div className="bd-embedded-bar">
+            <button className="bd-btn bd-btn--ghost bd-btn--sm" onClick={reset} title="Reset planner to the optimised outfit">
+              ↺ Reset to plan
+            </button>
+          </div>
+        ) : (
+          <Header onReset={reset} />
+        )}
 
         <SummaryCards
           budget={budget} estimated={estimated}

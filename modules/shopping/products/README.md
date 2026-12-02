@@ -199,14 +199,14 @@ Render the page with a costume. The sample picker hides when a costume is passed
 ```jsx
 import ProductsPage from '…/products/frontend/src/pages/ProductsPage'
 
-<ProductsPage costume={selectedCostume} onResults={(res) => setProducts(res)} />
+<ProductsPage costume={selectedCostume} onResults={(res) => setProducts(res)} embedded />
 ```
 
 `selectedCostume` can be a raw `catalogue.json` entry. The page re-searches only when the costume's content changes, so passing a new object on each render is safe. To use the API without the UI, call `searchProducts(costume, { sort })` from `services/productService.js`. Set `VITE_PRODUCTS_API_BASE` if the backend isn't proxied at `/api`.
 
 ### With Person 3 (budget)
 
-`response.budget_handoff` matches the `components` field of `POST /api/budget/plan`:
+`response.budget_handoff` matches the `components` field of `POST /api/budget/plan`. It only offers close substitutes: each component's recommended product, plus products with relevance ≥ 0.45. The optimiser may pick any option, including the cheapest when nothing fits the budget, so loose matches like a nurse uniform for a doll dress are not offered.
 
 ```js
 fetch('/api/budget/plan', {

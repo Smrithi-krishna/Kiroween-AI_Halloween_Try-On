@@ -1,0 +1,191 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kiroween theme — one token set for the whole website.
+
+   Derived from design-reference/:
+     dark-mode/  → "purple dusk": indigo→plum night sky with grain, moon glow,
+                   translucent purple glass cards, chunky hand-lettered display type.
+     light-mode/ → "golden hour": amber/gold radial glow, black silhouettes,
+                   solid black rounded cards with white text, condensed gothic
+                   display type and typewriter accents.
+
+   Module bridges: try-on and products use the --color-, --font- and --space-
+   tokens, the catalogue uses --kw- tokens (with fallbacks) and the budget
+   planner uses --bd- tokens.
+   They are all mapped to the same palette here.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Shared scale (same values as modules/tryon variables.css) */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-full: 9999px;
+  --transition-fast: 150ms ease; --transition-base: 280ms ease; --transition-slow: 500ms ease;
+  --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Module palette (try-on / products) — card interiors stay dark in both themes,
+     matching the purple glass (dark) and black cards (light) of the references. */
+  --color-void: #0a0a0f; --color-abyss: #12101a; --color-crypt: #1c1828;
+  --color-shadow: #261f38; --color-dusk: #352b4a;
+  --color-purple-deep: #3d2060; --color-purple-mid: #5a2d82; --color-purple-glow: #7b3fa8;
+  --color-purple-soft: #9d6bc4; --color-purple-mist: #c4a8e0;
+  --color-pumpkin: #e8600a; --color-ember: #f07820; --color-flame: #f59032; --color-gold: #f5c842;
+  --color-cream: #f0e6d3; --color-bone: #d4c4a8; --color-ash: #9a8aa6;
+  --color-success: #4caf50; --color-error: #e53935;
+  --shadow-purple: 0 0 20px rgba(90, 45, 130, 0.4);
+  --shadow-pumpkin: 0 0 20px rgba(232, 96, 10, 0.4);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow-purple: 0 0 40px rgba(123, 63, 168, 0.35);
+  --shadow-glow-orange: 0 0 40px rgba(240, 120, 32, 0.35);
+  --border-subtle: 1px solid rgba(155, 100, 200, 0.22);
+  --border-mid: 1px solid rgba(155, 100, 200, 0.38);
+  --border-accent: 1px solid rgba(240, 120, 32, 0.45);
+
+  /* Typography */
+  --kw-font-heading: 'Cinzel', Georgia, serif;
+  --kw-font-body: 'Raleway', system-ui, sans-serif;
+  --font-heading: var(--kw-font-heading);
+  --font-body: var(--kw-font-body);
+  --font-display: var(--kw-font-display);
+
+  --kw-radius: 20px;
+  --kw-radius-lg: 28px;
+  --kw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Dark: purple dusk ─────────────────────────────────────────────────── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --kw-sky: linear-gradient(180deg, #221f55 0%, #352a68 38%, #533472 72%, #6e3f78 100%);
+  --kw-glow: radial-gradient(ellipse 55% 45% at 78% 8%, rgba(246, 231, 166, 0.22), transparent 65%),
+             radial-gradient(ellipse 60% 40% at 15% 100%, rgba(232, 96, 10, 0.12), transparent 70%);
+  --kw-moon: #f6e7a6;
+  --kw-moon-glow: rgba(246, 231, 166, 0.45);
+  --kw-silhouette: #140d22;
+  --kw-silhouette-far: #2a1d43;
+  --kw-web: rgba(232, 222, 255, 0.28);
+  --kw-lantern: #e8600a;
+  --kw-window: #f5c842;
+  --kw-bat: #120b1c;
+
+  --kw-on-bg: #f7f0e6;
+  --kw-on-bg-muted: #d2c4e4;
+  --kw-surface: rgba(58, 42, 108, 0.62);
+  --kw-surface-2: rgba(84, 58, 136, 0.55);
+  --kw-surface-solid: #2a2050;
+  --kw-border: rgba(214, 192, 255, 0.24);
+  --kw-text: #f7f0e6;
+  --kw-muted: #cdbfe0;
+  --kw-accent: #f07820;
+  --kw-accent-2: #7b3fa8;
+  --kw-gold: #f5c842;
+  --kw-shadow: 0 12px 34px rgba(10, 5, 25, 0.45);
+  --kw-pill-bg: rgba(110, 82, 170, 0.6);
+  --kw-pill-text: #ffffff;
+  --kw-btn-ghost-bg: rgba(20, 12, 40, 0.35);
+
+  --kw-font-display: 'Mystery Quest', 'Cinzel Decorative', cursive;
+  --kw-font-accent: 'Cinzel', serif;
+  --kw-title-shadow: 0 4px 18px rgba(10, 5, 30, 0.55);
+}
+
+/* ── Light: golden hour ───────────────────────────────────────────────── */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --kw-sky: radial-gradient(ellipse 85% 75% at 50% 32%, #ffe27a 0%, #ffc93a 34%, #f9a619 68%, #ef8a0c 100%);
+  --kw-glow: radial-gradient(ellipse 40% 30% at 50% 22%, rgba(255, 249, 214, 0.55), transparent 70%);
+  --kw-moon: #1a120a;
+  --kw-moon-glow: transparent;
+  --kw-silhouette: #160f0a;
+  --kw-silhouette-far: #2b1c10;
+  --kw-web: rgba(24, 14, 6, 0.55);
+  --kw-lantern: #160f0a;
+  --kw-window: #ffd23f;
+  --kw-bat: #160f0a;
+
+  --kw-on-bg: #170e06;
+  --kw-on-bg-muted: #4b3013;
+  --kw-surface: rgba(18, 12, 10, 0.92);
+  --kw-surface-2: rgba(40, 28, 20, 0.9);
+  --kw-surface-solid: #140e0a;
+  --kw-border: rgba(255, 210, 120, 0.2);
+  --kw-text: #fff6e6;
+  --kw-muted: #d9c6a6;
+  --kw-accent: #e8600a;
+  --kw-accent-2: #5a2d82;
+  --kw-gold: #ffcc33;
+  --kw-shadow: 0 12px 30px rgba(70, 35, 0, 0.35);
+  --kw-pill-bg: #140e0a;
+  --kw-pill-text: #fff6e6;
+  --kw-btn-ghost-bg: rgba(255, 246, 220, 0.35);
+
+  --kw-font-display: 'Pirata One', 'Cinzel Decorative', serif;
+  --kw-font-accent: 'Special Elite', 'Courier New', monospace;
+  --kw-title-shadow: none;
+}
+
+/* ── Budget planner (Person 3) token bridge ───────────────────────────── */
+:root[data-theme] {
+  --bd-bg: transparent;
+  --bd-surface: var(--kw-surface);
+  --bd-surface-2: var(--kw-surface-2);
+  --bd-cream: var(--kw-text);
+  --bd-muted: var(--kw-muted);
+  --bd-border: var(--kw-border);
+  --bd-border-hl: rgba(240, 120, 32, 0.4);
+  --bd-font-body: var(--kw-font-body);
+  --bd-font-hero: var(--kw-font-display);
+  --bd-shadow: var(--kw-shadow);
+}
+
+/* ── Base (html body beats the budget module's plain `body` rule) ─────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--kw-sky) fixed;
+  background-color: #2a2560;
+  color: var(--kw-on-bg);
+  font-family: var(--kw-font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: color 400ms ease;
+}
+:root[data-theme='light'] body { background-color: #f9a619; }
+
+html body h1, html body h2, html body h3, html body h4 { line-height: 1.2; }
+html body img { max-width: 100%; }
+html body :focus-visible { outline: 2px solid var(--kw-accent); outline-offset: 3px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(123, 63, 168, 0.65); border-radius: 999px; }
+:root[data-theme='light'] ::-webkit-scrollbar-thumb { background: rgba(22, 15, 10, 0.55); }
+
+/* ── Utilities & keyframes expected by the module components ──────────── */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+@keyframes pulseGlow { 0%, 100% { box-shadow: var(--shadow-glow-purple); } 50% { box-shadow: var(--shadow-glow-orange); } }
+@keyframes flicker { 0%, 95%, 100% { opacity: 1; } 96% { opacity: 0.6; } 97% { opacity: 1; } 98% { opacity: 0.4; } }
+
+.anim-fade-up { animation: fadeUp 0.55s var(--kw-ease) both; }
+.anim-fade-in { animation: fadeIn 0.5s ease both; }
+.anim-float   { animation: float 4s ease-in-out infinite; }
+.anim-flicker { animation: flicker 6s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}

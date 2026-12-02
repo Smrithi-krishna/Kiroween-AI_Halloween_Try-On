@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import Header from '../components/Header'
 import PhotoUpload from '../components/PhotoUpload'
 import LiveTryOn from '../components/LiveTryOn'
@@ -6,11 +6,25 @@ import CostumeSelector from '../components/CostumeSelector'
 import TryOnResult from '../components/TryOnResult'
 import styles from './TryOnPage.module.css'
 
-export default function TryOnPage() {
+/**
+ * Props (all optional; omitted = standalone behaviour)
+ *   embedded         hide this page's own header/footer (the host app provides them)
+ *   initialCostumeId preselect a try-on costume (e.g. from the catalogue)
+ *   onCostumeChange  called with the new costume id (or null) when the user changes it
+ */
+export default function TryOnPage({ embedded = false, initialCostumeId = null, onCostumeChange } = {}) {
   const [sourceImageUrl, setSourceImageUrl] = useState(null)
   const [sourceFile, setSourceFile] = useState(null)
   const [activeInputTab, setActiveInputTab] = useState('upload') // 'upload' | 'webcam'
-  const [selectedCostume, setSelectedCostume] = useState(null)
+  const [selectedCostume, setSelectedCostumeState] = useState(initialCostumeId)
+
+  // Follow the host's selection when it changes (e.g. user picked another costume elsewhere)
+  useEffect(() => { setSelectedCostumeState(initialCostumeId) }, [initialCostumeId])
+
+  const setSelectedCostume = useCallback((id) => {
+    setSelectedCostumeState(id)
+    onCostumeChange?.(id)
+  }, [onCostumeChange])
 
   const handleImageSelected = useCallback((file, url) => {
     setSourceFile(file)
@@ -25,8 +39,8 @@ export default function TryOnPage() {
   }, [])
 
   return (
-    <div className={styles.page}>
-      <Header />
+    <div className={`${styles.page} ${embedded ? styles.embedded : ''}`}>
+      {!embedded && <Header />}
 
       <main className={styles.main}>
 
@@ -109,15 +123,17 @@ export default function TryOnPage() {
 
       </main>
 
-      <footer className={styles.footer}>
-        <p>
-          <span className="anim-flicker" aria-hidden="true">🕯</span>
-          &nbsp;Kiroween Virtual Try-On&nbsp;
-          <span aria-hidden="true">·</span>
-          &nbsp;Live face tracking powered by MediaPipe&nbsp;
-          <span className="anim-flicker" style={{ animationDelay: '1.2s' }} aria-hidden="true">🕯</span>
-        </p>
-      </footer>
+      {!embedded && (
+        <footer className={styles.footer}>
+          <p>
+            <span className="anim-flicker" aria-hidden="true">🕯</span>
+            &nbsp;Kiroween Virtual Try-On&nbsp;
+            <span aria-hidden="true">·</span>
+            &nbsp;Live face tracking powered by MediaPipe&nbsp;
+            <span className="anim-flicker" style={{ animationDelay: '1.2s' }} aria-hidden="true">🕯</span>
+          </p>
+        </footer>
+      )}
     </div>
   )
 }

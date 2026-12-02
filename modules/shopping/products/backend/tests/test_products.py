@@ -206,6 +206,17 @@ def test_budget_handoff_matches_person_3_plan_input():
             assert opt["is_mock"] is True
 
 
+def test_budget_handoff_only_offers_close_substitutes():
+    """The optimiser may choose any option, so loose matches must not be offered."""
+    body = _search().json()
+    for comp, handoff in zip(body["components"], body["budget_handoff"]):
+        rec = next(p for p in comp["products"] if p["product_id"] == comp["recommended_product_id"])
+        titles = [o["title"] for o in handoff["options"]]
+        assert rec["title"] in titles
+        for opt in handoff["options"]:
+            assert opt["title"] == rec["title"] or opt["similarity_score"] >= ps.ALTERNATIVE_MIN_RELEVANCE
+
+
 # ── Unknown types and no matches ──────────────────────────────────────────────
 
 def test_unknown_type_searches_all_categories():
