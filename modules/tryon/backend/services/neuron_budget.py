@@ -15,7 +15,8 @@ Environment variables:
   NEURON_DAILY_LIMIT  Optional. Lowers the daily cap. Values above 10,000 are
                       clamped to 10,000; the cap can never be raised.
   NEURON_USAGE_FILE   Optional. Path of the usage ledger
-                      (default: backend/.neuron_usage.json).
+                      (default: backend/.neuron_usage.json locally,
+                      /tmp/.neuron_usage.json on Vercel).
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ from pathlib import Path
 FREE_TIER_DAILY_NEURONS = 10_000
 
 _DEFAULT_USAGE_FILE = Path(__file__).resolve().parent.parent / ".neuron_usage.json"
+_SERVERLESS_USAGE_DIR = Path("/tmp")
 _lock = threading.Lock()
 
 
@@ -62,6 +64,11 @@ def daily_limit() -> int:
 
 def _usage_path() -> Path:
     raw = os.getenv("NEURON_USAGE_FILE", "").strip()
+    if os.getenv("VERCEL", "").strip().lower() in {"1", "true", "yes"} or os.getenv("VERCEL_ENV", "").strip():
+        # Vercel's project directory is read-only. Preserve a configured
+        # filename where possible, but always place runtime state in /tmp.
+        filename = Path(raw).name if raw else _DEFAULT_USAGE_FILE.name
+        return _SERVERLESS_USAGE_DIR / filename
     return Path(raw) if raw else _DEFAULT_USAGE_FILE
 
 
@@ -70,6 +77,8 @@ def _read(path: Path) -> dict:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError, OSError):
+        data = {}
+    if not isinstance(data, dict):
         data = {}
     if data.get("date") != today:
         # New UTC day (or no/corrupt ledger) — start fresh.
